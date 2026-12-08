@@ -2,2436 +2,429 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aura Coffee &amp; Lounge | Dijital Menü</title>
-  <meta name="description" content="Aura Coffee &amp; Lounge Dijital Kafe Menüsü - Taze Sıkılmış Meyve Suları, Sıcak İçecekler ve Soğuk İçecekler.">
-
-  <!-- MANDATORY: Declare support for both light and dark themes + instant FOUC prevention -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aura Coffee &amp; Lounge | Menü</title>
+  <meta name="description" content="Aura Coffee &amp; Lounge dijital menüsü: Türk kahvesi, espresso bazlı kahveler, ev yapımı limonatalar, taze sıkılmış meyve suları ve smoothie'ler.">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF3E8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A1310" media="(prefers-color-scheme: dark)">
   <script>
+    /* Kayıtlı tema tercihini sayfa çizilmeden uygula (yanıp sönmeyi önler) */
     try {
-      const savedScheme = localStorage.getItem("color-scheme");
-      if (savedScheme === "light" || savedScheme === "dark") {
-        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
-      }
-    } catch {}
+      var t = localStorage.getItem("aura-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
   </script>
-
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 
   <style>
-    /* ==========================================================================
-       1. Color Interpolation Spaces & Theme Tokens (color, visual-effects, dark-mode)
-       ========================================================================== */
+    /* ---------- Tokenlar ---------- */
     :root {
-      --in-oklab: ;
-      --in-oklch: ;
-
-      /* Disable root transition so only category menu cards transition smoothly */
-      view-transition-name: none;
-
-      /* MANDATORY: Base color-scheme stays light dark so system preference works without JS */
       color-scheme: light dark;
-
-      /* Light Palette Raw Tokens (high WCAG AA contrast) */
-      --bg-canvas-light: #FFF8F0;
-      --bg-surface-light: #FFFFFF;
-      --bg-surface-alt-light: #FFF1E6;
-      --bg-glass-light: rgba(255, 250, 245, 0.88);
-      --text-main-light: #1F162B;
-      --text-muted-light: #554A66;
-      --border-light: #E6D5C8;
-
-      /* Dark Palette Raw Tokens */
-      --bg-canvas-dark: #140F1F;
-      --bg-surface-dark: #211A30;
-      --bg-surface-alt-dark: #2B223D;
-      --bg-glass-dark: rgba(24, 18, 36, 0.88);
-      --text-main-dark: #FFF7EE;
-      --text-muted-dark: #CBBEDF;
-      --border-dark: #44375E;
-
-      /* Vibrant Brand & Category Accents */
-      --brand-light: #C81E56;
-      --brand-dark: #FF759F;
-
-      --meyve-accent-light: #BD3E08;
-      --meyve-accent-dark: #FF9457;
-      --meyve-chip-bg-light: #FFF0E4;
-      --meyve-chip-bg-dark: #3B231A;
-
-      --sicak-accent-light: #A23712;
-      --sicak-accent-dark: #FFB65C;
-      --sicak-chip-bg-light: #FFF3E0;
-      --sicak-chip-bg-dark: #382518;
-
-      --soguk-accent-light: #03649B;
-      --soguk-accent-dark: #4CC9FF;
-      --soguk-chip-bg-light: #E6F7FF;
-      --soguk-chip-bg-dark: #162B3D;
-
-      --fresh-text-light: #0D6E3B;
-      --fresh-text-dark: #5EE59B;
-      --fresh-bg-light: #E4FAED;
-      --fresh-bg-dark: #143625;
-
-      --berry-text-light: #8E157E;
-      --berry-text-dark: #F48CF0;
-      --berry-bg-light: #FCE8FA;
-      --berry-bg-dark: #3B193A;
-
-      --scrollbar-track-light: #F3E6DA;
-      --scrollbar-track-dark: #1D162B;
-      --scrollbar-thumb-light: #8C6D63;
-      --scrollbar-thumb-dark: #9D86BA;
-
-      /* Resolved Active Variables (Light Default Fallback) */
-      --bg-canvas: var(--bg-canvas-light);
-      --bg-surface: var(--bg-surface-light);
-      --bg-surface-alt: var(--bg-surface-alt-light);
-      --bg-glass: var(--bg-glass-light);
-      --text-main: var(--text-main-light);
-      --text-muted: var(--text-muted-light);
-      --border-color: var(--border-light);
-      --brand: var(--brand-light);
-      --meyve-accent: var(--meyve-accent-light);
-      --meyve-chip-bg: var(--meyve-chip-bg-light);
-      --sicak-accent: var(--sicak-accent-light);
-      --sicak-chip-bg: var(--sicak-chip-bg-light);
-      --soguk-accent: var(--soguk-accent-light);
-      --soguk-chip-bg: var(--soguk-chip-bg-light);
-      --fresh-text: var(--fresh-text-light);
-      --fresh-bg: var(--fresh-bg-light);
-      --berry-text: var(--berry-text-light);
-      --berry-bg: var(--berry-bg-light);
-      --scrollbar-track: var(--scrollbar-track-light);
-      --scrollbar-thumb: var(--scrollbar-thumb-light);
-
-      --radius-sm: 12px;
-      --radius-md: 18px;
-      --radius-lg: 24px;
-      --shadow-card: 0 2px 6px rgba(31, 22, 43, 0.05), 0 12px 26px -10px rgba(200, 30, 86, 0.12);
-      --shadow-elevated: 0 10px 30px -8px rgba(31, 22, 43, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
+      --bg: #FAF3E8;
+      --surface: #FFFFFF;
+      --surface-2: #F2E7D6;
+      --ink: #2A1D16;
+      --muted: #6B5A4E;
+      --line: #E2D3BC;
+      --accent: #A8451F;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #F6DFD0;
+      --scrim: rgba(26, 17, 12, .55);
+      --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(42, 29, 22, .08), 0 8px 24px rgba(42, 29, 22, .08);
+      --ease: cubic-bezier(.2, .7, .2, 1);
     }
-
-    @supports (background: linear-gradient(in oklab, white, black)) {
-      :root {
-        --in-oklab: in oklab;
-        --in-oklch: in oklch;
-      }
-    }
-
-    /* Fallback for browsers without light-dark() when OS prefers dark */
     @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-canvas: var(--bg-canvas-dark);
-        --bg-surface: var(--bg-surface-dark);
-        --bg-surface-alt: var(--bg-surface-alt-dark);
-        --bg-glass: var(--bg-glass-dark);
-        --text-main: var(--text-main-dark);
-        --text-muted: var(--text-muted-dark);
-        --border-color: var(--border-dark);
-        --brand: var(--brand-dark);
-        --meyve-accent: var(--meyve-accent-dark);
-        --meyve-chip-bg: var(--meyve-chip-bg-dark);
-        --sicak-accent: var(--sicak-accent-dark);
-        --sicak-chip-bg: var(--sicak-chip-bg-dark);
-        --soguk-accent: var(--soguk-accent-dark);
-        --soguk-chip-bg: var(--soguk-chip-bg-dark);
-        --fresh-text: var(--fresh-text-dark);
-        --fresh-bg: var(--fresh-bg-dark);
-        --berry-text: var(--berry-text-dark);
-        --berry-bg: var(--berry-bg-dark);
-        --scrollbar-track: var(--scrollbar-track-dark);
-        --scrollbar-thumb: var(--scrollbar-thumb-dark);
-        --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35), 0 14px 30px -10px rgba(0, 0, 0, 0.55);
+      :root:not([data-theme="light"]) {
+        --bg: #1A1310; --surface: #251B16; --surface-2: #2F231C;
+        --ink: #F3E9DC; --muted: #BDAA97; --line: #43332A;
+        --accent: #E58A5B; --accent-ink: #1A1310; --accent-soft: #3C261B;
+        --scrim: rgba(0, 0, 0, .65);
+        --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
       }
     }
-
-    /* Reflect <meta name="color-scheme"> override in CSS */
-    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
-      color-scheme: dark;
-      --bg-canvas: var(--bg-canvas-dark);
-      --bg-surface: var(--bg-surface-dark);
-      --bg-surface-alt: var(--bg-surface-alt-dark);
-      --bg-glass: var(--bg-glass-dark);
-      --text-main: var(--text-main-dark);
-      --text-muted: var(--text-muted-dark);
-      --border-color: var(--border-dark);
-      --brand: var(--brand-dark);
-      --meyve-accent: var(--meyve-accent-dark);
-      --meyve-chip-bg: var(--meyve-chip-bg-dark);
-      --sicak-accent: var(--sicak-accent-dark);
-      --sicak-chip-bg: var(--sicak-chip-bg-dark);
-      --soguk-accent: var(--soguk-accent-dark);
-      --soguk-chip-bg: var(--soguk-chip-bg-dark);
-      --fresh-text: var(--fresh-text-dark);
-      --fresh-bg: var(--fresh-bg-dark);
-      --berry-text: var(--berry-text-dark);
-      --berry-bg: var(--berry-bg-dark);
-      --scrollbar-track: var(--scrollbar-track-dark);
-      --scrollbar-thumb: var(--scrollbar-thumb-dark);
-      --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35), 0 14px 30px -10px rgba(0, 0, 0, 0.55);
+    :root[data-theme="dark"] {
+      --bg: #1A1310; --surface: #251B16; --surface-2: #2F231C;
+      --ink: #F3E9DC; --muted: #BDAA97; --line: #43332A;
+      --accent: #E58A5B; --accent-ink: #1A1310; --accent-soft: #3C261B;
+      --scrim: rgba(0, 0, 0, .65);
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
     }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
 
-    :root:has(> head > meta[name="color-scheme"][content="light"]) {
-      color-scheme: light;
-      --bg-canvas: var(--bg-canvas-light);
-      --bg-surface: var(--bg-surface-light);
-      --bg-surface-alt: var(--bg-surface-alt-light);
-      --bg-glass: var(--bg-glass-light);
-      --text-main: var(--text-main-light);
-      --text-muted: var(--text-muted-light);
-      --border-color: var(--border-light);
-      --brand: var(--brand-light);
-      --meyve-accent: var(--meyve-accent-light);
-      --meyve-chip-bg: var(--meyve-chip-bg-light);
-      --sicak-accent: var(--sicak-accent-light);
-      --sicak-chip-bg: var(--sicak-chip-bg-light);
-      --soguk-accent: var(--soguk-accent-light);
-      --soguk-chip-bg: var(--soguk-chip-bg-light);
-      --fresh-text: var(--fresh-text-light);
-      --fresh-bg: var(--fresh-bg-light);
-      --berry-text: var(--berry-text-light);
-      --berry-bg: var(--berry-bg-light);
-      --scrollbar-track: var(--scrollbar-track-light);
-      --scrollbar-thumb: var(--scrollbar-thumb-light);
-      --shadow-card: 0 2px 6px rgba(31, 22, 43, 0.05), 0 12px 26px -10px rgba(200, 30, 86, 0.12);
-    }
-
-    /* Modern light-dark() tokens */
-    @supports (color: light-dark(white, black)) {
-      :root {
-        --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
-        --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
-        --bg-surface-alt: light-dark(var(--bg-surface-alt-light), var(--bg-surface-alt-dark));
-        --bg-glass: light-dark(var(--bg-glass-light), var(--bg-glass-dark));
-        --text-main: light-dark(var(--text-main-light), var(--text-main-dark));
-        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
-        --border-color: light-dark(var(--border-light), var(--border-dark));
-        --brand: light-dark(var(--brand-light), var(--brand-dark));
-        --meyve-accent: light-dark(var(--meyve-accent-light), var(--meyve-accent-dark));
-        --meyve-chip-bg: light-dark(var(--meyve-chip-bg-light), var(--meyve-chip-bg-dark));
-        --sicak-accent: light-dark(var(--sicak-accent-light), var(--sicak-accent-dark));
-        --sicak-chip-bg: light-dark(var(--sicak-chip-bg-light), var(--sicak-chip-bg-dark));
-        --soguk-accent: light-dark(var(--soguk-accent-light), var(--soguk-accent-dark));
-        --soguk-chip-bg: light-dark(var(--soguk-chip-bg-light), var(--soguk-chip-bg-dark));
-        --fresh-text: light-dark(var(--fresh-text-light), var(--fresh-text-dark));
-        --fresh-bg: light-dark(var(--fresh-bg-light), var(--fresh-bg-dark));
-        --berry-text: light-dark(var(--berry-text-light), var(--berry-text-dark));
-        --berry-bg: light-dark(var(--berry-bg-light), var(--berry-bg-dark));
-        --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
-        --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
-      }
-    }
-
-    /* Native browser UI theming */
-    :root {
-      accent-color: var(--brand);
-      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-    }
-
-    @supports not (scrollbar-color: auto) {
-      html {
-        scrollbar-width: auto;
-      }
-      ::-webkit-scrollbar {
-        width: 10px;
-        height: 10px;
-      }
-      ::-webkit-scrollbar-track {
-        background: var(--scrollbar-track);
-      }
-      ::-webkit-scrollbar-thumb {
-        background: var(--scrollbar-thumb);
-        border-radius: 999px;
-      }
-    }
-
-    ::selection {
-      background: color-mix(in oklab, var(--brand) 28%, transparent);
-      color: var(--text-main);
-    }
-
-    /* ==========================================================================
-       2. Base Layout & Joyful Multi-Color Ambient Background
-       ========================================================================== */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    /* ---------- Temel ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--text-main);
-      line-height: 1.5;
-      min-height: 100vh;
-      /* Joyful sunlit radial color washes + subtle decorative dot pattern */
-      --dot-color: color-mix(in oklab, var(--brand) 7%, transparent);
-      background-image:
-        radial-gradient(circle at 8% 4%, rgba(255, 119, 51, 0.16) 0%, transparent 38%),
-        radial-gradient(circle at 92% 10%, rgba(14, 165, 233, 0.14) 0%, transparent 36%),
-        radial-gradient(circle at 12% 55%, rgba(236, 72, 153, 0.11) 0%, transparent 40%),
-        radial-gradient(circle at 88% 78%, rgba(16, 185, 129, 0.12) 0%, transparent 38%),
-        radial-gradient(circle, var(--dot-color) 1.5px, transparent 2px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
-      background-attachment: fixed;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 1040px;
-      margin-inline: auto;
-      padding: 16px 16px 104px;
-    }
-
-    /* ==========================================================================
-       3. Photo Hero Header
-       ========================================================================== */
-    .hero-card {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-elevated);
-      border: 1px solid var(--border-color);
-      margin-bottom: 14px;
-      background-color: #20122A;
-    }
-
-    .hero-img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 360px;
-      object-fit: cover;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 20px 20px 22px;
-      background: linear-gradient(
-        to top var(--in-oklab),
-        rgba(18, 10, 28, 0.88) 0%,
-        rgba(18, 10, 28, 0.45) 55%,
-        rgba(18, 10, 28, 0.14) 100%
-      );
-      color: #FFFBF4;
-    }
-
-    .cafe-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      align-self: flex-start;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      background: linear-gradient(135deg var(--in-oklch), #FF5E3A, #D81B60);
-      box-shadow: 0 4px 14px rgba(216, 27, 96, 0.35);
-      margin-bottom: 10px;
-    }
-
-    .cafe-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.85rem, 5vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.1;
-      color: #FFFFFF;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-      margin-bottom: 6px;
-    }
-
-    .cafe-subtitle {
-      font-size: clamp(0.875rem, 2.4vw, 1rem);
-      color: #FCECD8;
-      font-weight: 500;
-      max-width: 52ch;
-    }
-
-    /* Quick Info Strip */
-    .quick-info-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .info-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      min-height: 44px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-color);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: var(--shadow-card);
-    }
-
-    button.info-pill {
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    button.info-pill:hover,
-    button.info-pill:focus-visible {
-      border-color: var(--brand);
-      transform: translateY(-1px);
-    }
-
-    .info-pill--wifi i { color: var(--soguk-accent); }
-    .info-pill--hours i { color: var(--meyve-accent); }
-    .info-pill--fresh i { color: var(--fresh-text); }
-
-    /* ==========================================================================
-       4. Sticky Search + Soft-Edge Faded Category Tabs
-       ========================================================================== */
-    .sticky-controls {
-      position: sticky;
-      top: 8px;
-      z-index: 40;
-      background: var(--bg-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 12px 12px 10px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .search-input-box {
-      position: relative;
-      width: 100%;
-      margin-bottom: 10px;
-    }
-
-    .search-input-box i {
-      position: absolute;
-      left: 15px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--brand);
-      font-size: 15px;
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      min-height: 46px;
-      padding: 11px 16px 11px 42px;
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-color);
-      border-radius: var(--radius-md);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .search-input:focus {
-      outline: 2px solid var(--brand);
-      outline-offset: 1px;
-      border-color: var(--brand);
-    }
-
-    .search-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .tabs-fade-wrap {
-      position: relative;
-    }
-
-    .category-tabs-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 12px 4px 4px;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      /* Soft-edge content fade (MANDATORY vendor prefix + standard property) */
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 2%, black 93%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, black 2%, black 93%, transparent 100%);
-    }
-
-    .category-tabs-scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    @supports (not (mask-image: linear-gradient(to right, black, transparent))) and (not (-webkit-mask-image: linear-gradient(to right, black, transparent))) {
-      .tabs-fade-wrap::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: 28px;
-        background: linear-gradient(to right, transparent, var(--bg-surface));
-        pointer-events: none;
-      }
-    }
-
-    .category-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 9px 16px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-color);
-      border-radius: 999px;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .category-pill:hover {
-      transform: translateY(-1px);
-      border-color: var(--brand);
-    }
-
-    .category-pill[data-cat="all"].active {
-      background: linear-gradient(135deg var(--in-oklch), #E11D62, #F97316);
-      color: #FFFFFF;
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(225, 29, 98, 0.3);
-    }
-
-    .category-pill[data-cat="meyve"].active {
-      background: linear-gradient(135deg var(--in-oklch), #EA580C, #E11D62);
-      color: #FFFFFF;
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3);
-    }
-
-    .category-pill[data-cat="sicak"].active {
-      background: linear-gradient(135deg var(--in-oklch), #D97706, #BE123C);
-      color: #FFFFFF;
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
-    }
-
-    .category-pill[data-cat="soguk"].active {
-      background: linear-gradient(135deg var(--in-oklch), #0284C7, #7C3AED);
-      color: #FFFFFF;
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
-    }
-
-    /* ==========================================================================
-       5. Colorful Section Headers & Responsive Photo Card Grid (card guide)
-       ========================================================================== */
-    .menu-section {
-      margin-bottom: 30px;
-      scroll-margin-top: 140px;
-    }
-
-    .section-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 20px;
-      border-radius: var(--radius-md);
-      margin-bottom: 16px;
-      color: #FFFFFF;
-      box-shadow: var(--shadow-card);
-    }
-
-    .section-banner--meyve {
-      background: linear-gradient(135deg var(--in-oklch), #EA580C, #E11D62);
-    }
-
-    .section-banner--sicak {
-      background: linear-gradient(135deg var(--in-oklch), #C2410C, #9D174D);
-    }
-
-    .section-banner--soguk {
-      background: linear-gradient(135deg var(--in-oklch), #0369A1, #6D28D9);
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.25rem, 3.2vw, 1.55rem);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #FFFFFF;
-    }
-
-    .section-subtitle {
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.92);
-      margin-top: 2px;
-    }
-
-    .section-badge {
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      color: #FFFFFF;
-    }
-
-    .items-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 680px) {
-      .items-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 980px) {
-      .items-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    /* Card Component: Container Query + :has(> img) + Stretched Button + View Transitions */
-    .menu-card {
-      container-type: inline-size;
-      view-transition-class: menu-card-vt;
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-color);
-      box-shadow: var(--shadow-card);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      overflow: hidden;
-    }
-
-    .menu-card[data-category="meyve"] {
-      --card-accent: var(--meyve-accent);
-      --card-tint: var(--meyve-chip-bg);
-    }
-
-    .menu-card[data-category="sicak"] {
-      --card-accent: var(--sicak-accent);
-      --card-tint: var(--sicak-chip-bg);
-    }
-
-    .menu-card[data-category="soguk"] {
-      --card-accent: var(--soguk-accent);
-      --card-tint: var(--soguk-chip-bg);
-    }
-
-    /* Top color ribbon on card */
-    .menu-card::before {
-      content: "";
-      position: absolute;
-      inset-block-start: 0;
-      inset-inline: 0;
-      height: 4px;
-      background: var(--card-accent);
-    }
-
-    .menu-card > img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
-      background: var(--card-tint);
-      border: 1px solid color-mix(in oklab, var(--card-accent) 28%, transparent);
-    }
-
-    .menu-card > header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .item-name {
-      font-size: 15.5px;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--text-main);
-    }
-
-    /* Stretched button pattern across the card */
-    .card-trigger {
-      appearance: none;
-      background: none;
-      border: none;
-      padding: 0;
-      font: inherit;
-      color: inherit;
-      text-align: start;
-      cursor: pointer;
-    }
-
-    .card-trigger::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-    }
-
-    .card-trigger:focus-visible {
-      outline: none;
-    }
-
-    .menu-card:has(button.card-trigger:focus-visible) {
-      outline: 3px solid var(--card-accent);
-      outline-offset: 2px;
-    }
-
-    .menu-card:has(button.card-trigger:hover) {
-      transform: translateY(-3px);
-      border-color: var(--card-accent);
-      box-shadow: 0 8px 20px -6px color-mix(in oklab, var(--card-accent) 30%, transparent), var(--shadow-card);
-    }
-
-    .item-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .pill-fresh {
-      background: var(--fresh-bg);
-      color: var(--fresh-text);
-      border: 1px solid color-mix(in oklab, var(--fresh-text) 35%, transparent);
-    }
-
-    .pill-special {
-      background: var(--card-tint);
-      color: var(--card-accent);
-      border: 1px solid color-mix(in oklab, var(--card-accent) 35%, transparent);
-    }
-
-    .pill-berry {
-      background: var(--berry-bg);
-      color: var(--berry-text);
-      border: 1px solid color-mix(in oklab, var(--berry-text) 35%, transparent);
-    }
-
-    .item-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .menu-card > footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px dashed color-mix(in oklab, var(--border-color) 85%, transparent);
-      margin-top: auto;
-    }
-
-    .card-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .card-meta i {
-      color: var(--card-accent);
-    }
-
-    .item-price {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--card-tint);
-      color: var(--card-accent);
-      border: 1px solid color-mix(in oklab, var(--card-accent) 32%, transparent);
-      font-size: 14.5px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    /* Adapt to available space inside card container when wide enough */
-    @container (min-width: 310px) {
-      .menu-card:has(> img) {
-        grid-template-columns: 108px 1fr;
-        grid-template-rows: auto 1fr auto;
-        column-gap: 14px;
-        row-gap: 6px;
-        align-items: start;
-      }
-
-      .menu-card:has(> img) > img {
-        grid-column: 1;
-        grid-row: 1 / -1;
-        width: 108px;
-        height: 108px;
-        aspect-ratio: 1;
-        align-self: center;
-      }
-
-      .menu-card:has(> img) > header,
-      .menu-card:has(> img) > .item-desc,
-      .menu-card:has(> img) > footer {
-        grid-column: 2;
-      }
-    }
-
-    /* ==========================================================================
-       6. Group View Transitions & Scroll-Driven Card Reveals
-       ========================================================================== */
-    ::view-transition {
-      pointer-events: none;
-    }
-
-    ::view-transition-group(.menu-card-vt) {
-      animation-duration: 0.35s;
-      animation-timing-function: ease-in-out;
-    }
-
-    ::view-transition-new(.menu-card-vt):only-child {
-      animation-name: vt-card-in;
-      animation-duration: 0.35s;
-      animation-timing-function: ease-out;
-    }
-
-    ::view-transition-old(.menu-card-vt):only-child {
-      animation-name: vt-card-out;
-      animation-duration: 0.25s;
-      animation-timing-function: ease-in;
-    }
-
-    @keyframes vt-card-in {
-      from {
-        opacity: 0;
-        transform: scale(0.95) translateY(8px);
-      }
-    }
-
-    @keyframes vt-card-out {
-      to {
-        opacity: 0;
-        transform: scale(0.95);
-      }
-    }
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 400 1rem/1.5 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    h1, h2, h3, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .wrap { width: min(100% - 2.5rem, 1040px); margin-inline: auto; }
+
+    /* ---------- Üst bar ---------- */
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding-block: 1rem .75rem; }
+    .brand { font: 700 1.5rem/1 var(--font-display); letter-spacing: .01em; }
+    .brand small { display: block; margin-top: .35rem; font: 500 .75rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    .icon-btn {
+      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--line); transition: background .2s var(--ease), border-color .2s var(--ease);
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; border-radius: calc(var(--radius) + 6px); overflow: hidden; min-height: 220px; display: flex; align-items: flex-end; isolation: isolate; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--scrim) 0%, rgba(0,0,0,0) 70%); }
+    .hero-text { padding: 1.25rem; color: #FFF8EE; }
+    .hero h1 { font: 700 clamp(1.75rem, 6vw, 2.75rem)/1.1 var(--font-display); text-wrap: balance; }
+    .hero p { margin-top: .4rem; max-width: 36ch; opacity: .92; text-wrap: pretty; }
+    .open-now { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1rem; color: var(--muted); font-size: .9375rem; }
+    .open-now span { display: inline-flex; align-items: center; gap: .4rem; }
+
+    /* ---------- Sabit kategori çubuğu ---------- */
+    .tabbar { position: sticky; top: 0; z-index: 10; margin-top: 1.25rem; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .tabs { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      position: relative; flex: none; min-height: 48px; padding: 0 .9rem; border: 0; background: none;
+      font-weight: 600; color: var(--muted); white-space: nowrap; transition: color .2s var(--ease);
+    }
+    .tab::after { content: ""; position: absolute; left: .9rem; right: .9rem; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); transform: scaleX(0); transition: transform .25s var(--ease); }
+    .tab[aria-current="true"] { color: var(--ink); }
+    .tab[aria-current="true"]::after { transform: scaleX(1); }
+    .tab:hover { color: var(--ink); }
+
+    /* ---------- Arama ---------- */
+    .search { position: relative; margin-block: 1.25rem .5rem; }
+    .search .icon { position: absolute; left: 1rem; top: 50%; translate: 0 -50%; color: var(--muted); pointer-events: none; }
+    .search input {
+      width: 100%; height: 48px; padding: 0 1rem 0 2.75rem; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink); font: inherit;
+    }
+    .search input::placeholder { color: var(--muted); opacity: 1; }
+    .search input:focus-visible { outline-offset: 0; border-radius: 999px; }
+
+    /* ---------- Menü bölümleri ---------- */
+    .section { padding-top: 2rem; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .75rem; margin-bottom: .25rem; border-bottom: 2px solid var(--ink); }
+    .section-head h2 { font: 700 1.625rem/1.2 var(--font-display); }
+    .section-head p { color: var(--muted); font-size: .9375rem; text-align: right; text-wrap: balance; }
+    .items { display: grid; column-gap: 2.5rem; }
+    .item {
+      display: grid; grid-template-columns: 88px 1fr; gap: 1rem; align-items: start; width: 100%; padding: .9rem 0; text-align: left;
+      background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; transition: background .2s var(--ease);
+    }
+    .item:hover .item-name { color: var(--accent); }
+    .item:active { background: var(--surface-2); }
+    .thumb { width: 88px; aspect-ratio: 1; border-radius: var(--radius); object-fit: cover; background: var(--surface-2); }
+    .item-body { min-width: 0; }
+    .item-top { display: flex; align-items: baseline; gap: .5rem; }
+    .item-name { font: 700 1.0625rem/1.3 var(--font-body); transition: color .2s var(--ease); text-wrap: balance; }
+    .leader { flex: 1; min-width: 1rem; border-bottom: 2px dotted var(--line); translate: 0 -.25rem; }
+    .price { font: 700 1.0625rem/1.3 var(--font-display); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--accent); }
+    .item-desc { margin-top: .25rem; color: var(--muted); font-size: .9375rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .tag { display: inline-block; margin-top: .5rem; padding: .15rem .6rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .8125rem; font-weight: 600; }
+    .empty { display: none; padding: 3rem 0; text-align: center; color: var(--muted); }
+    .empty.show { display: block; }
+
+    /* ---------- Alt bilgi ---------- */
+    .footer { margin-top: 3rem; padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; display: grid; gap: 1rem; justify-items: start; }
+    .footer .brand { color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; transition: border-color .2s var(--ease); }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+    /* ---------- Diyaloglar ---------- */
+    dialog {
+      width: min(100% - 1.5rem, 460px); max-height: 92dvh; padding: 0; border: 0; border-radius: 22px;
+      background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow: auto;
+      margin: auto auto 0.75rem; opacity: 0; translate: 0 24px;
+      transition: opacity .25s var(--ease), translate .25s var(--ease), overlay .25s allow-discrete, display .25s allow-discrete;
+    }
+    dialog[open] { opacity: 1; translate: 0 0; }
+    @starting-style { dialog[open] { opacity: 0; translate: 0 24px; } }
+    dialog::backdrop { background: rgba(20, 12, 8, .55); }
+    @media (min-width: 640px) { dialog { margin: auto; } }
+    .close { position: absolute; top: .75rem; right: .75rem; z-index: 1; background: color-mix(in srgb, var(--surface) 88%, transparent); }
+    .detail img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface-2); }
+    .detail-body { padding: 1.25rem 1.25rem 1.5rem; display: grid; gap: .75rem; }
+    .detail-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+    .detail h2 { font: 700 1.5rem/1.25 var(--font-display); text-wrap: balance; }
+    .detail .price { font-size: 1.375rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .chips span { padding: .25rem .7rem; border-radius: 999px; border: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
+    .detail-note { font-size: .875rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .75rem; }
+    .sheet { padding: 1.5rem 1.25rem 1.5rem; display: grid; gap: 1rem; }
+    .sheet h2 { font: 700 1.375rem/1.25 var(--font-display); padding-right: 3rem; }
+    .wifi { display: grid; gap: .25rem; padding: 1rem; border-radius: var(--radius); background: var(--surface-2); margin: 0; }
+    .wifi dt { font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .5rem; }
+    .wifi dt:first-child { margin-top: 0; }
+    .wifi dd { margin: 0; font: 700 1.125rem/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; }
+    fieldset { border: 0; padding: 0; margin: 0; }
+    legend { font-weight: 700; margin-bottom: .5rem; padding: 0; }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--surface-2); }
+    .seg label { position: relative; }
+    .seg input { position: absolute; opacity: 0; inset: 0; }
+    .seg span { display: grid; place-items: center; min-height: 44px; border-radius: 999px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .seg input:checked + span { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+    .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .toast { position: fixed; left: 50%; bottom: 1.25rem; translate: -50% 200%; opacity: 0; z-index: 30; padding: .7rem 1.1rem; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; transition: translate .3s var(--ease), opacity .3s var(--ease); pointer-events: none; }
+    .toast.show { translate: -50% 0; opacity: 1; }
+
+    /* ---------- Geniş ekran ---------- */
+    @media (min-width: 760px) {
+      .hero { min-height: 320px; }
+      .hero-text { padding: 2rem; }
+      .items { grid-template-columns: 1fr 1fr; }
+      .item { grid-template-columns: 104px 1fr; }
+      .thumb { width: 104px; }
+    }
+    @media (min-width: 1000px) { .tabs { justify-content: center; } }
 
     @media (prefers-reduced-motion: reduce) {
-      ::view-transition-group(*),
-      ::view-transition-old(*),
-      ::view-transition-new(*) {
-        animation: none !important;
-      }
-    }
-
-    /* Decorative scroll-entry reveal (MANDATORY dual guard: reduced-motion + animation-range: entry) */
-    @media (prefers-reduced-motion: no-preference) {
-      @supports ((animation-timeline: view()) and (animation-range: entry)) {
-        @keyframes card-scroll-reveal {
-          from {
-            opacity: 0.25;
-            transform: translateY(16px) scale(0.98);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-        }
-
-        .menu-card {
-          animation: card-scroll-reveal auto linear backwards;
-          animation-timeline: view();
-          animation-range: entry 0% entry 24%;
-        }
-      }
-    }
-
-    /* ==========================================================================
-       7. No Results Empty State & Fixed Bottom Action Bar
-       ========================================================================== */
-    .no-results {
-      text-align: center;
-      padding: 44px 20px;
-      background: var(--bg-surface);
-      border: 1.5px dashed var(--border-color);
-      border-radius: var(--radius-lg);
-      color: var(--text-muted);
-      display: none;
-      margin-bottom: 24px;
-    }
-
-    .no-results i {
-      font-size: 38px;
-      color: var(--brand);
-      margin-bottom: 10px;
-    }
-
-    .bottom-bar-wrap {
-      position: fixed;
-      inset-block-end: 0;
-      inset-inline: 0;
-      z-index: 80;
-      padding: 10px 16px max(10px, env(safe-area-inset-bottom));
-      background: var(--bg-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1.5px solid var(--border-color);
-    }
-
-    .bottom-bar {
-      max-width: 1040px;
-      margin-inline: auto;
-      display: flex;
-      gap: 10px;
-    }
-
-    .bottom-btn {
-      flex: 1;
-      min-height: 46px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-color);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-
-    .bottom-btn:hover {
-      border-color: var(--brand);
-    }
-
-    .bottom-btn.highlight {
-      background: linear-gradient(135deg var(--in-oklch), #E11D62, #F97316);
-      color: #FFFFFF;
-      border: none;
-      box-shadow: 0 6px 18px rgba(225, 29, 98, 0.35);
-    }
-
-    /* ==========================================================================
-       8. Native <dialog> Modals & Top-Layer Animations
-       ========================================================================== */
-    /* MANDATORY both rules to prevent page scrolling behind modal */
-    dialog:modal {
-      overscroll-behavior: contain;
-    }
-
-    dialog::backdrop {
-      overflow: hidden;
-      overscroll-behavior: contain;
-    }
-
-    dialog.sheet-dialog {
-      margin: auto;
-      width: min(92vw, 460px);
-      max-height: 90dvh;
-      overflow-y: auto;
-      padding: 0;
-      border: 1.5px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      box-shadow: var(--shadow-elevated);
-
-      opacity: 0;
-      transition-property: opacity, transform, display, overlay;
-      transition-duration: 0.28s;
-      transition-timing-function: ease-out;
-      transition-behavior: allow-discrete;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      dialog.sheet-dialog {
-        transform: translateY(18px) scale(0.96);
-      }
-    }
-
-    dialog.sheet-dialog[open]:where(:not([data-closing])) {
-      display: block;
-      opacity: 1;
-
-      @starting-style {
-        opacity: 0;
-      }
-
-      @media (prefers-reduced-motion: no-preference) {
-        transform: translateY(0) scale(1);
-
-        @starting-style {
-          transform: translateY(18px) scale(0.96);
-        }
-      }
-    }
-
-    dialog.sheet-dialog::backdrop {
-      background-color: rgba(16, 10, 26, 0);
-      backdrop-filter: blur(0px);
-      transition-property: background-color, backdrop-filter, display, overlay;
-      transition-duration: 0.28s;
-      transition-timing-function: ease-out;
-      transition-behavior: allow-discrete;
-    }
-
-    dialog.sheet-dialog[open]:where(:not([data-closing]))::backdrop {
-      background-color: rgba(16, 10, 26, 0.65);
-      backdrop-filter: blur(4px);
-
-      @starting-style {
-        background-color: rgba(16, 10, 26, 0);
-        backdrop-filter: blur(0px);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      dialog.sheet-dialog,
-      dialog.sheet-dialog::backdrop {
-        transition-duration: 0.1s;
-      }
-    }
-
-    .dialog-img-wrap {
-      position: relative;
-      width: 100%;
-      background: var(--bg-surface-alt);
-    }
-
-    .dialog-img-wrap img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-    }
-
-    .dialog-close-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      min-width: 40px;
-      min-height: 40px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      background: rgba(18, 12, 28, 0.78);
-      color: #FFFFFF;
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .dialog-close-btn--inline {
-      position: static;
-      background: var(--bg-surface-alt);
-      color: var(--text-main);
-      border-color: var(--border-color);
-    }
-
-    .dialog-body {
-      padding: 20px;
-    }
-
-    .dialog-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .dialog-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .dialog-desc {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .dialog-meta-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface-alt);
-      border: 1px solid var(--border-color);
-      margin-bottom: 16px;
-    }
-
-    .dialog-meta-text {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .dialog-price {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--brand);
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      width: 100%;
-      min-height: 46px;
-      padding: 12px 18px;
-      border: none;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg var(--in-oklch), #E11D62, #F97316);
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    /* Wi-Fi & Copy Button Pattern */
-    .wifi-box {
-      background: var(--bg-surface-alt);
-      border: 1.5px dashed color-mix(in oklab, var(--soguk-accent) 45%, var(--border-color));
-      border-radius: var(--radius-md);
-      padding: 16px;
-      text-align: center;
-      margin: 12px 0 18px;
-    }
-
-    .wifi-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--text-muted);
-    }
-
-    .wifi-val {
-      display: block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin: 4px 0 10px;
-    }
-
-    .copy {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .copy-button {
-      min-inline-size: 44px;
-      min-block-size: 40px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1.5px solid var(--soguk-accent);
-      background: var(--bg-surface);
-      color: var(--soguk-accent);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .copy-button .icon-check {
-      display: none;
-    }
-
-    .copy-button[data-copied] {
-      background: var(--fresh-bg);
-      color: var(--fresh-text);
-      border-color: var(--fresh-text);
-    }
-
-    .copy-button[data-copied] .icon-copy {
-      display: none;
-    }
-
-    .copy-button[data-copied] .icon-check {
-      display: inline-block;
-    }
-
-    .copy-button[data-failed] {
-      border-color: var(--brand);
-      color: var(--brand);
-    }
-
-    /* MANDATORY: Show/hide tip with opacity, NEVER display:none or visibility:hidden */
-    .copy-tip {
-      opacity: 0;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--fresh-text);
-      transition: opacity 0.2s ease;
-    }
-
-    .copy:has(.copy-button[data-copied]) .copy-tip,
-    .copy:has(.copy-button[data-failed]) .copy-tip {
-      opacity: 1;
-    }
-
-    .copy:has(.copy-button[data-failed]) .copy-tip {
-      color: var(--brand);
-    }
-
-    /* 3-State Theme Picker inside Settings Dialog */
-    .theme-fieldset {
-      border: 1.5px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-
-    .theme-fieldset legend {
-      font-size: 13px;
-      font-weight: 700;
-      padding: 0 6px;
-      color: var(--text-main);
-    }
-
-    .theme-options {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .theme-option {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      min-height: 58px;
-      padding: 8px 6px;
-      border-radius: var(--radius-sm);
-      border: 2px solid var(--border-color);
-      background: var(--bg-surface-alt);
-      color: var(--text-main);
-      font-size: 12px;
-      font-weight: 600;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .theme-option input {
-      accent-color: var(--brand);
-    }
-
-    .theme-option:has(input:checked) {
-      border-color: var(--brand);
-      background: color-mix(in oklab, var(--brand) 12%, var(--bg-surface));
-      color: var(--brand);
-    }
-
-    /* ==========================================================================
-       9. Accessible Toast Popover (persistent-toast-notifications)
-       ========================================================================== */
-    .toast-region {
-      position: fixed;
-      inset-block-start: 16px;
-      inset-inline: 16px;
-      z-index: 120;
-      pointer-events: none;
-      display: flex;
-      justify-content: center;
-    }
-
-    .toast-popover {
-      pointer-events: auto;
-      position: fixed;
-      inset-block-start: 16px;
-      inset-block-end: auto;
-      margin-inline: auto;
-      max-width: min(92vw, 420px);
-      padding: 12px 14px 12px 18px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.3);
-      background: linear-gradient(135deg var(--in-oklch), #0D9488, #0284C7);
-      color: #FFFFFF;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: var(--shadow-elevated);
-
-      opacity: 0;
-      transition-property: opacity, transform, display, overlay;
-      transition-duration: 0.25s;
-      transition-timing-function: ease-out;
-      transition-behavior: allow-discrete;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .toast-popover {
-        transform: translateY(-16px);
-      }
-    }
-
-    .toast-popover:is(:popover-open, .\:popover-open) {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      opacity: 1;
-
-      @starting-style {
-        opacity: 0;
-      }
-
-      @media (prefers-reduced-motion: no-preference) {
-        transform: translateY(0);
-
-        @starting-style {
-          transform: translateY(-16px);
-        }
-      }
-    }
-
-    .toast-close {
-      min-width: 30px;
-      min-height: 30px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(0, 0, 0, 0.22);
-      color: #FFFFFF;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .toast-popover {
-        transition-duration: 0.1s;
-      }
-    }
-
-    /* ==========================================================================
-       10. Forced Colors Mode (High Contrast) Support
-       ========================================================================== */
-    @media (forced-colors: active) {
-      .menu-card,
-      .sticky-controls,
-      .info-pill,
-      .category-pill,
-      .section-banner,
-      .bottom-btn,
-      dialog.sheet-dialog,
-      .toast-popover,
-      .theme-option {
-        border: 1px solid CanvasText;
-        background: Canvas;
-        color: CanvasText;
-      }
-
-      .category-pill.active,
-      .bottom-btn.highlight,
-      .btn-primary,
-      .theme-option:has(input:checked) {
-        background: Highlight;
-        color: HighlightText;
-        border: 2px solid Highlight;
-      }
-
-      .hero-overlay {
-        background: Canvas;
-        color: CanvasText;
-        border-top: 2px solid CanvasText;
-      }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10.5 10.5 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  </svg>
 
-  <main class="app-container">
-    <!-- Hero Photo Showcase -->
-    <header class="hero-card">
-      <img src="images/hero-cafe.webp"
-           alt="Aura Coffee taze sıkılmış meyve suları, sıcak kahveler ve buzlu içecekler"
-           fetchpriority="high"
-           width="1200"
-           height="675"
-           decoding="async"
-           class="hero-img">
-      <div class="hero-overlay">
-        <span class="cafe-badge">
-          <i class="fa-solid fa-sparkles" aria-hidden="true"></i> Artisan Cafe &amp; Lounge
-        </span>
-        <h1 class="cafe-title">AURA COFFEE</h1>
-        <p class="cafe-subtitle">Taze sıkılmış renkli meyve suları, nitelikli sıcak kahveler ve buz gibi soğuk lezzetler.</p>
-      </div>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">Aura Coffee<small>Cafe &amp; Lounge</small></div>
+      <button type="button" class="icon-btn" id="openSheet" aria-label="Wi-Fi ve görünüm ayarları">
+        <svg class="icon"><use href="#i-wifi"/></svg>
+      </button>
     </header>
 
-    <!-- Quick Info Strip -->
-    <div class="quick-info-bar">
-      <button type="button" class="info-pill info-pill--wifi" command="show-modal" commandfor="wifiDialog">
-        <i class="fa-solid fa-wifi" aria-hidden="true"></i>
-        <span>Ücretsiz Wi-Fi &amp; Tema</span>
-      </button>
-      <div class="info-pill info-pill--hours">
-        <i class="fa-regular fa-clock" aria-hidden="true"></i>
-        <span>Her Gün 08:30 – 23:30</span>
-      </div>
-      <div class="info-pill info-pill--fresh">
-        <i class="fa-solid fa-seedling" aria-hidden="true"></i>
-        <span>24 Taze İçecek</span>
-      </div>
-    </div>
-
-    <!-- Sticky Search & Soft-Edge Faded Category Tabs -->
-    <div class="sticky-controls">
-      <div class="search-input-box">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <label for="searchInput" class="sr-only">İçecek ara</label>
-        <input type="search" id="searchInput" class="search-input" placeholder="İçecek ara... (Örn: Portakal, Latte, Limonata)">
-      </div>
-
-      <div class="tabs-fade-wrap">
-        <div class="category-tabs-scroll" role="toolbar" aria-label="Kategori filtreleri">
-          <button type="button" class="category-pill active" data-cat="all" aria-pressed="true">
-            <i class="fa-solid fa-border-all" aria-hidden="true"></i> Tümü (24)
-          </button>
-          <button type="button" class="category-pill" data-cat="meyve" aria-pressed="false">
-            <span aria-hidden="true">🍊</span> Meyve Suları (8)
-          </button>
-          <button type="button" class="category-pill" data-cat="sicak" aria-pressed="false">
-            <span aria-hidden="true">☕</span> Sıcak İçecekler (8)
-          </button>
-          <button type="button" class="category-pill" data-cat="soguk" aria-pressed="false">
-            <span aria-hidden="true">🧊</span> Soğuk İçecekler (8)
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Empty Search State -->
-    <div id="noResults" class="no-results" role="status">
-      <i class="fa-regular fa-face-frown" aria-hidden="true"></i>
-      <p>Aradığınız kriterlere uygun içecek bulunamadı.</p>
-    </div>
-
-    <!-- SECTION 1: MEYVE SULARI -->
-    <section class="menu-section" data-section="meyve" aria-labelledby="sec-meyve-title">
-      <div class="section-banner section-banner--meyve">
-        <div>
-          <h2 id="sec-meyve-title" class="section-title">
-            <span aria-hidden="true">🍊</span> Meyve Suları
-          </h2>
-          <p class="section-subtitle">Günlük taze sıkım vitamin depoları &amp; smoothieler</p>
-        </div>
-        <span class="section-badge">%100 Doğal</span>
-      </div>
-
-      <div class="items-grid">
-        <article class="menu-card" data-category="meyve" style="view-transition-name: drink-1"
-                 data-name="Taze Sıkma Portakal Suyu"
-                 data-price="110 ₺"
-                 data-desc="Günlük taze sıkılan sulu Finike portakalları. Katkısız, şekersiz ve %100 saf vitamin deposu."
-                 data-meta="330 ml • C Vitamini Zengini • Şekersiz"
-                 data-img="images/portakal-suyu.webp">
-          <img src="images/portakal-suyu.webp" alt="Taze Sıkma Portakal Suyu" width="480" height="480" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Taze Sıkma Portakal Suyu</button></h3>
-            <span class="item-pill pill-fresh"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Taze Sıkım</span>
-          </header>
-          <p class="item-desc">Günlük taze sıkılan sulu Finike portakalları. Katkısız ve %100 doğal.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 330 ml</span>
-            <span class="item-price">110 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="meyve" style="view-transition-name: drink-2"
-                 data-name="Taze Sıkma Nar Suyu"
-                 data-price="140 ₺"
-                 data-desc="Mevsiminde toplanmış taze narlardan elde edilen zengin antioksidan kaynağı saf meyve suyu."
-                 data-meta="330 ml • Yoğun Lezzet • Antioksidan"
-                 data-img="images/nar-suyu.webp">
-          <img src="images/nar-suyu.webp" alt="Taze Sıkma Nar Suyu" width="480" height="480" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Taze Sıkma Nar Suyu</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-star" aria-hidden="true"></i> Popüler</span>
-          </header>
-          <p class="item-desc">Mevsiminde taze toplanmış narlardan saf ve zengin antioksidan kaynağı.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> 330 ml</span>
-            <span class="item-price">140 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="meyve" style="view-transition-name: drink-3"
-                 data-name="Yeşil Detoks (Green Detox)"
-                 data-price="135 ₺"
-                 data-desc="Granny Smith yeşil elma, taze salatalık, baby ıspanak, nane yaprakları, kereviz sapı ve taze limon suyu."
-                 data-meta="350 ml • Detoks • Fit &amp; Arındırıcı"
-                 data-img="images/yesil-detoks.webp">
-          <img src="images/yesil-detoks.webp" alt="Yeşil Detoks" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Yeşil Detoks (Green Detox)</button></h3>
-            <span class="item-pill pill-fresh"><i class="fa-solid fa-spa" aria-hidden="true"></i> Detoks</span>
-          </header>
-          <p class="item-desc">Yeşil elma, salatalık, körpe ıspanak, taze nane ve ferahlatıcı limon suyu.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 350 ml</span>
-            <span class="item-price">135 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="meyve" style="view-transition-name: drink-4"
-                 data-name="Atom Enerji Mix"
-                 data-price="150 ₺"
-                 data-desc="Portakal suyu, taze havuç, Amasya elması, taze zencefil özütü ve organik çiçek balı."
-                 data-meta="350 ml • Doğal Enerji • Zencefilli"
-                 data-img="images/atom-mix.webp">
-          <img src="images/atom-mix.webp" alt="Atom Enerji Mix" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Atom Enerji Mix</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Enerji</span>
-          </header>
-          <p class="item-desc">Portakal, havuç, yeşil elma, taze rendelenmiş zencefil ve organik bal.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 350 ml</span>
-            <span class="item-price">150 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="meyve" style="view-transition-name: drink-5"
-                 data-name="Çilek &amp; Muz Smoothie"
-                 data-price="145 ₺"
-                 data-desc="Taze çilekler, yerli muz, süzme yoğurt, chia tohumu ve hafif vanilya özütü."
-                 data-meta="400 ml • Doyurucu • Chia Tohumlu"
-                 data-img="images/cilek-muz-smoothie.webp">
-          <img src="images/cilek-muz-smoothie.webp" alt="Çilek ve Muz Smoothie" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Çilek &amp; Muz Smoothie</button></h3>
-            <span class="item-pill pill-berry"><i class="fa-solid fa-heart" aria-hidden="true"></i> Özel</span>
-          </header>
-          <p class="item-desc">Taze çilek, olgun muz, yoğurt ve chia tohumu ile kadifemsi kıvam.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 400 ml</span>
-            <span class="item-price">145 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="meyve" style="view-transition-name: drink-6"
-                 data-name="Orman Meyveleri Smoothie"
-                 data-price="150 ₺"
-                 data-desc="Yaban mersini, böğürtlen, frambuaz, taze çilek ve doğal elma suyu bazlı antioksidan harmanı."
-                 data-meta="400 ml • Süper Gıda • Ekşi &amp; Tatlı"
-                 data-img="images/orman-meyveleri-smoothie.webp">
-          <img src="images/orman-meyveleri-smoothie.webp" alt="Orman Meyveleri Smoothie" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Orman Meyveleri Smoothie</button></h3>
-            <span class="item-pill pill-berry"><i class="fa-solid fa-fire" aria-hidden="true"></i> Orman Meyvesi</span>
-          </header>
-          <p class="item-desc">Yaban mersini, frambuaz, böğürtlen ve taze çilek ile yoğun meyveli lezzet.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 400 ml</span>
-            <span class="item-price">150 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="meyve" style="view-transition-name: drink-7"
-                 data-name="Tropikal Rüya (Mango &amp; Ananas)"
-                 data-price="155 ₺"
-                 data-desc="Olgun mango püresi, tatlı ananas dilimleri, maracuja ve hindistan cevizi sütü."
-                 data-meta="400 ml • Egzotik Lezzet • Vegan"
-                 data-img="images/tropikal-ruya.webp">
-          <img src="images/tropikal-ruya.webp" alt="Tropikal Rüya Mango ve Ananas" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Tropikal Rüya (Mango &amp; Ananas)</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-sun" aria-hidden="true"></i> Egzotik</span>
-          </header>
-          <p class="item-desc">Mango püre, taze ananas, çarkıfelek meyvesi ve hindistan cevizi sütü.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 400 ml</span>
-            <span class="item-price">155 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="meyve" style="view-transition-name: drink-8"
-                 data-name="Zencefilli Havuç &amp; Elma"
-                 data-price="125 ₺"
-                 data-desc="Tatlı Beypazarı havucu, Amasya kırmızı elması ve canlandırıcı taze zencefil."
-                 data-meta="330 ml • Doğal Tat • A Vitamini"
-                 data-img="images/havuc-elma.webp">
-          <img src="images/havuc-elma.webp" alt="Zencefilli Havuç ve Elma" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Zencefilli Havuç &amp; Elma</button></h3>
-            <span class="item-pill pill-fresh"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Taze</span>
-          </header>
-          <p class="item-desc">Taze sıkılmış havuç, Amasya elması ve canlandırıcı hafif zencefil dokunuşu.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 330 ml</span>
-            <span class="item-price">125 ₺</span>
-          </footer>
-        </article>
+    <section class="hero" aria-labelledby="heroTitle">
+      <img src="images/hero-cafe.webp" alt="Bakır cezvede Türk kahvesi, latte ve taze meyve suları ile donatılmış masa" width="1200" height="800" fetchpriority="high">
+      <div class="hero-text">
+        <h1 id="heroTitle">Bugün ne içelim?</h1>
+        <p>Bakır cezvede kahve, ev yapımı limonata ve her sabah sıkılan meyveler.</p>
       </div>
     </section>
-
-    <!-- SECTION 2: SICAK İÇECEKLER -->
-    <section class="menu-section" data-section="sicak" aria-labelledby="sec-sicak-title">
-      <div class="section-banner section-banner--sicak">
-        <div>
-          <h2 id="sec-sicak-title" class="section-title">
-            <span aria-hidden="true">☕</span> Sıcak İçecekler
-          </h2>
-          <p class="section-subtitle">Nitelikli kahve çekirdekleri &amp; geleneksel sıcak lezzetler</p>
-        </div>
-        <span class="section-badge">Taze Kavrum</span>
-      </div>
-
-      <div class="items-grid">
-        <article class="menu-card" data-category="sicak" style="view-transition-name: drink-9"
-                 data-name="Geleneksel Türk Kahvesi"
-                 data-price="65 ₺"
-                 data-desc="Taze çekilmiş %100 Arabica Brezilya Rio Minas çekirdeklerinden bakır cezvede ağır ateşte pişirilir. Lokum ve su ile servis edilir."
-                 data-meta="Fincan • Sade / Orta / Şekerli"
-                 data-img="images/turk-kahvesi.webp">
-          <img src="images/turk-kahvesi.webp" alt="Geleneksel Türk Kahvesi" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Geleneksel Türk Kahvesi</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-fire-burner" aria-hidden="true"></i> Geleneksel</span>
-          </header>
-          <p class="item-desc">Bakır cezvede bol köpüklü pişirim. Antep fıstıklı lokum ve su ile ikram edilir.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Fincan</span>
-            <span class="item-price">65 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="sicak" style="view-transition-name: drink-10"
-                 data-name="Damla Sakızlı Türk Kahvesi"
-                 data-price="75 ₺"
-                 data-desc="Hakiki Çeşme damla sakızı reçinesi ile harmanlanmış benzersiz aromalı geleneksel kahve keyfi."
-                 data-meta="Özel Aromalı • Bakır Cezve"
-                 data-img="images/damla-sakizli-kahve.webp">
-          <img src="images/damla-sakizli-kahve.webp" alt="Damla Sakızlı Türk Kahvesi" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Damla Sakızlı Türk Kahvesi</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-star" aria-hidden="true"></i> Aromalı</span>
-          </header>
-          <p class="item-desc">Hakiki Çeşme damla sakızı aromalı, bol köpüklü özel fincan sunumu.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Fincan</span>
-            <span class="item-price">75 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="sicak" style="view-transition-name: drink-11"
-                 data-name="Rize Özel Harman Çay"
-                 data-price="35 ₺"
-                 data-desc="Karadeniz dağlarından toplanmış mayıs sürgünü özel harman demleme Türk çayı."
-                 data-meta="İnce Belli Bardak • Taze Dem"
-                 data-img="images/rize-cay.webp">
-          <img src="images/rize-cay.webp" alt="Rize Özel Harman Çay" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Rize Özel Harman Çay</button></h3>
-            <span class="item-pill pill-fresh"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Taze Dem</span>
-          </header>
-          <p class="item-desc">Semaverde taze demlenmiş berrak ve aromatik Karadeniz çayı.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> İnce Belli</span>
-            <span class="item-price">35 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="sicak" style="view-transition-name: drink-12"
-                 data-name="Caffè Latte"
-                 data-price="95 ₺"
-                 data-desc="Tek shot espresso üzerine kadifemsi mikro süt köpüğü. İsteğe göre badem, yulaf veya laktozsuz süt."
-                 data-meta="250 ml • Yumuşak İçim • Latte Art"
-                 data-img="images/caffe-latte.webp">
-          <img src="images/caffe-latte.webp" alt="Caffè Latte" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Caffè Latte</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-heart" aria-hidden="true"></i> Favori</span>
-          </header>
-          <p class="item-desc">Yoğun espresso ve ipeksi buharda ısıtılmış kadife süt uyumu.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> 250 ml</span>
-            <span class="item-price">95 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="sicak" style="view-transition-name: drink-13"
-                 data-name="Cappuccino"
-                 data-price="95 ₺"
-                 data-desc="Eşit oranda espresso, sıcak süt ve yoğun süt kreması. İsteğe göre tarçın serpilerek sunulur."
-                 data-meta="200 ml • Yoğun Köpüklü"
-                 data-img="images/cappuccino.webp">
-          <img src="images/cappuccino.webp" alt="Cappuccino" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Cappuccino</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Klasik</span>
-          </header>
-          <p class="item-desc">Dengeli İtalyan espressosu, bol süt köpüğü ve isteğe bağlı tarçın.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> 200 ml</span>
-            <span class="item-price">95 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="sicak" style="view-transition-name: drink-14"
-                 data-name="Caramel Macchiato"
-                 data-price="110 ₺"
-                 data-desc="Vanilyalı süt, çift shot espresso katmanı ve üzerine sıcak tereyağlı karamel sos."
-                 data-meta="300 ml • Tatlı &amp; Katmanlı"
-                 data-img="images/caramel-macchiato.webp">
-          <img src="images/caramel-macchiato.webp" alt="Caramel Macchiato" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Caramel Macchiato</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-crown" aria-hidden="true"></i> Şefin Seçimi</span>
-          </header>
-          <p class="item-desc">Vanilya aromalı sıcak süt, espresso süzülüşü ve ev yapımı karamel sos.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> 300 ml</span>
-            <span class="item-price">110 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="sicak" style="view-transition-name: drink-15"
-                 data-name="Belçika Sıcak Çikolatası"
-                 data-price="120 ₺"
-                 data-desc="Gerçek Callebaut Belçika sütlü ve bitter çikolatası eritilerek tam yağlı süt ile hazırlanır. Üzerine marshmallow."
-                 data-meta="250 ml • Gerçek Çikolata"
-                 data-img="images/sicak-cikolata.webp">
-          <img src="images/sicak-cikolata.webp" alt="Belçika Sıcak Çikolatası" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Belçika Sıcak Çikolatası</button></h3>
-            <span class="item-pill pill-berry"><i class="fa-solid fa-candy-cane" aria-hidden="true"></i> Tatlı Kaçamak</span>
-          </header>
-          <p class="item-desc">Gerçek eritilmiş Belçika çikolatası, sıcak süt ve marshmallow garnisi.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> 250 ml</span>
-            <span class="item-price">120 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="sicak" style="view-transition-name: drink-16"
-                 data-name="Geleneksel Dağ Sahlebi"
-                 data-price="110 ₺"
-                 data-desc="Burdur Bucak yöresinin hakiki dağ sahlebi, tam yağlı taze süt, bol tarçın ve çekilmiş Antep fıstığı."
-                 data-meta="250 ml • Hakiki Sahlep"
-                 data-img="images/sahlep.webp">
-          <img src="images/sahlep.webp" alt="Geleneksel Dağ Sahlebi" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Geleneksel Dağ Sahlebi</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-mortar-pestle" aria-hidden="true"></i> Kış Özel</span>
-          </header>
-          <p class="item-desc">Hakiki dağ sahlebi, sıcak süt, öğütülmüş tarçın ve Antep fıstığı ile.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> 250 ml</span>
-            <span class="item-price">110 ₺</span>
-          </footer>
-        </article>
-      </div>
-    </section>
-
-    <!-- SECTION 3: SOĞUK İÇECEKLER -->
-    <section class="menu-section" data-section="soguk" aria-labelledby="sec-soguk-title">
-      <div class="section-banner section-banner--soguk">
-        <div>
-          <h2 id="sec-soguk-title" class="section-title">
-            <span aria-hidden="true">🧊</span> Soğuk İçecekler
-          </h2>
-          <p class="section-subtitle">Ev yapımı limonatalar, buzlu kahveler &amp; meyveli soğuk çaylar</p>
-        </div>
-        <span class="section-badge">Buz Gibi Ferahlık</span>
-      </div>
-
-      <div class="items-grid">
-        <article class="menu-card" data-category="soguk" style="view-transition-name: drink-17"
-                 data-name="Ev Yapımı Naneli Limonata"
-                 data-price="90 ₺"
-                 data-desc="Kendi mutfağımızda taze limonların kabuklarıyla ovularak sıkılması, taze nane yaprakları ve az şekerli ferahlatıcı tarif."
-                 data-meta="380 ml • El Yapımı • Ferah"
-                 data-img="images/naneli-limonata.webp">
-          <img src="images/naneli-limonata.webp" alt="Ev Yapımı Naneli Limonata" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Ev Yapımı Naneli Limonata</button></h3>
-            <span class="item-pill pill-fresh"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Ev Yapımı</span>
-          </header>
-          <p class="item-desc">Taze sıkılmış limonlar, ezilmiş nane yaprakları ve dengeli tatlılık.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 380 ml</span>
-            <span class="item-price">90 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="soguk" style="view-transition-name: drink-18"
-                 data-name="Çilekli Ev Yapımı Limonata"
-                 data-price="105 ₺"
-                 data-desc="Geleneksel ev yapımı limonatamıza eklenen taze çilek püresi ve limon dilimleri."
-                 data-meta="380 ml • Meyveli &amp; Ekşi"
-                 data-img="images/cilekli-limonata.webp">
-          <img src="images/cilekli-limonata.webp" alt="Çilekli Ev Yapımı Limonata" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Çilekli Ev Yapımı Limonata</button></h3>
-            <span class="item-pill pill-berry"><i class="fa-solid fa-heart" aria-hidden="true"></i> Favori</span>
-          </header>
-          <p class="item-desc">Taze çilek püresi, ev yapımı limonata bazı ve taze nane yaprakları.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 380 ml</span>
-            <span class="item-price">105 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="soguk" style="view-transition-name: drink-19"
-                 data-name="Iced Latte"
-                 data-price="105 ₺"
-                 data-desc="Bol buz, soğuk süt ve taze çekilmiş çift shot espresso. (Karamel, Fındık veya Vanilya aroma seçeneği)."
-                 data-meta="350 ml • Buzlu Kahve"
-                 data-img="images/iced-latte.webp">
-          <img src="images/iced-latte.webp" alt="Iced Latte" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Iced Latte</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-snowflake" aria-hidden="true"></i> Soğuk Kahve</span>
-          </header>
-          <p class="item-desc">Buzlu süt ve taze espresso buluşması. Hafif ve ferahlatıcı kahve keyfi.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 350 ml</span>
-            <span class="item-price">105 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="soguk" style="view-transition-name: drink-20"
-                 data-name="Cold Brew (16 Saat Demleme)"
-                 data-price="115 ₺"
-                 data-desc="Etiyopya Yirgacheffe çekirdeklerinin 16 saat boyunca damla damla soğuk demlenmesiyle elde edilen yumuşak meyvemsi kahve."
-                 data-meta="300 ml • Özel Demleme • Düşük Asidite"
-                 data-img="images/cold-brew.webp">
-          <img src="images/cold-brew.webp" alt="Cold Brew" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Cold Brew (16 Saat Demleme)</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Artisan</span>
-          </header>
-          <p class="item-desc">16 saat boyunca damıtılarak soğuk demlenen yumuşak ve gövdeli kahve.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 300 ml</span>
-            <span class="item-price">115 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="soguk" style="view-transition-name: drink-21"
-                 data-name="Iced Caramel Macchiato"
-                 data-price="120 ₺"
-                 data-desc="Buz, vanilyalı soğuk süt, çift shot espresso ve üzerinde kalın karamel şeritleri."
-                 data-meta="380 ml • Katmanlı Karamel"
-                 data-img="images/iced-caramel-macchiato.webp">
-          <img src="images/iced-caramel-macchiato.webp" alt="Iced Caramel Macchiato" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Iced Caramel Macchiato</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-star" aria-hidden="true"></i> Popüler</span>
-          </header>
-          <p class="item-desc">Katmanlı soğuk sunum; vanilya sütü, buz, espresso ve yoğun karamel sos.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 380 ml</span>
-            <span class="item-price">120 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="soguk" style="view-transition-name: drink-22"
-                 data-name="Berry Hibiscus Refresher"
-                 data-price="110 ₺"
-                 data-desc="Demlenmiş ekşi hibiskus çiçeği özü, böğürtlen parçacıkları, taze misket limonu ve buz."
-                 data-meta="400 ml • Şekersiz • Ferahlatıcı"
-                 data-img="images/berry-hibiscus.webp">
-          <img src="images/berry-hibiscus.webp" alt="Berry Hibiscus Refresher" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Berry Hibiscus Refresher</button></h3>
-            <span class="item-pill pill-berry"><i class="fa-solid fa-droplet" aria-hidden="true"></i> Refresher</span>
-          </header>
-          <p class="item-desc">Hibiskus çayı demi, orman meyveleri taneleri, limon dilimi ve bol buz.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 400 ml</span>
-            <span class="item-price">110 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="soguk" style="view-transition-name: drink-23"
-                 data-name="Şeftalili Soğuk Çay (Ice Tea)"
-                 data-price="85 ₺"
-                 data-desc="Siyah çay demi, taze şeftali özü ve limon ile demlenen katkısız soğuk çay."
-                 data-meta="380 ml • Gerçek Çay Demi"
-                 data-img="images/seftali-icetea.webp">
-          <img src="images/seftali-icetea.webp" alt="Şeftalili Soğuk Çay" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Şeftalili Soğuk Çay (Ice Tea)</button></h3>
-            <span class="item-pill pill-special"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Soğuk Çay</span>
-          </header>
-          <p class="item-desc">Gerçek Karadeniz çayı demi, doğal şeftali aroması ve nane ile servis.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-glass-water" aria-hidden="true"></i> 380 ml</span>
-            <span class="item-price">85 ₺</span>
-          </footer>
-        </article>
-
-        <article class="menu-card" data-category="soguk" style="view-transition-name: drink-24"
-                 data-name="Doğal Maden Suyu (Sade / Limonlu)"
-                 data-price="45 ₺"
-                 data-desc="Zengin mineralli doğal kaynak maden suyu. Buz ve limon dilimi eşliğinde."
-                 data-meta="200 ml • Zengin Mineral"
-                 data-img="images/maden-suyu.webp">
-          <img src="images/maden-suyu.webp" alt="Doğal Maden Suyu" width="480" height="480" loading="lazy" decoding="async">
-          <header>
-            <h3 class="item-name"><button type="button" class="card-trigger">Doğal Maden Suyu (Sade / Limonlu)</button></h3>
-            <span class="item-pill pill-fresh"><i class="fa-solid fa-bottle-water" aria-hidden="true"></i> Doğal Kaynak</span>
-          </header>
-          <p class="item-desc">Zengin mineralli doğal maden suyu, buz ve limon dilimi ile servis edilir.</p>
-          <footer>
-            <span class="card-meta"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> 200 ml</span>
-            <span class="item-price">45 ₺</span>
-          </footer>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <!-- Fixed Bottom Bar -->
-  <div class="bottom-bar-wrap">
-    <div class="bottom-bar">
-      <button type="button" class="bottom-btn" command="show-modal" commandfor="wifiDialog">
-        <i class="fa-solid fa-wifi" aria-hidden="true"></i> Wi-Fi &amp; Tema
-      </button>
-      <button type="button" id="waiterBtn" class="bottom-btn highlight">
-        <i class="fa-solid fa-bell" aria-hidden="true"></i> Garson Çağır
-      </button>
-    </div>
+    <p class="open-now"><span><svg class="icon"><use href="#i-clock"/></svg> Her gün 08:30 – 23:30</span><span><svg class="icon"><use href="#i-wifi"/></svg> Ücretsiz Wi-Fi</span></p>
   </div>
 
-  <!-- Drink Detail Modal (native <dialog>, NO role="dialog" or aria-modal) -->
-  <dialog id="itemDialog" class="sheet-dialog" closedby="any" aria-labelledby="dialogItemTitle">
-    <div class="dialog-img-wrap">
-      <img id="dialogItemImg" src="images/portakal-suyu.webp" alt="" width="480" height="480" fetchpriority="low">
-      <button type="button" class="dialog-close-btn" command="close" commandfor="itemDialog" aria-label="Pencereyi kapat">&times;</button>
+  <nav class="tabbar" aria-label="Menü kategorileri">
+    <div class="wrap"><div class="tabs" id="tabs"></div></div>
+  </nav>
+
+  <main class="wrap">
+    <div class="search">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <label for="q" class="sr-only">İçecek ara</label>
+      <input id="q" type="search" placeholder="İçecek ara" autocomplete="off" enterkeyhint="search">
     </div>
-    <div class="dialog-body">
-      <div class="dialog-header-row">
-        <h2 id="dialogItemTitle" class="dialog-title">İçecek Adı</h2>
-      </div>
-      <p id="dialogItemDesc" class="dialog-desc">Açıklama</p>
-      <div class="dialog-meta-bar">
-        <span id="dialogItemMeta" class="dialog-meta-text">Porsiyon</span>
-        <span id="dialogItemPrice" class="dialog-price">0 ₺</span>
-      </div>
-      <form method="dialog">
-        <button type="submit" value="liked" autofocus class="btn-primary">
-          <i class="fa-solid fa-thumbs-up" aria-hidden="true"></i> Beğendim, Sipariş Edeceğim
-        </button>
-      </form>
+    <p class="empty" id="empty" role="status">Aradığınız içecek bulunamadı. Başka bir kelime deneyin.</p>
+    <div id="menu"><noscript><p>Menüyü görmek için lütfen JavaScript'i etkinleştirin.</p></noscript></div>
+
+    <footer class="footer">
+      <div class="brand">Aura Coffee<small>Her gün 08:30 – 23:30</small></div>
+      <p>Siparişiniz için masanıza gelen garsona seçiminizi iletebilirsiniz.</p>
+      <button type="button" class="btn" id="openSheet2"><svg class="icon"><use href="#i-wifi"/></svg> Wi-Fi şifresi</button>
+    </footer>
+  </main>
+
+  <!-- Ürün detayı -->
+  <dialog id="detail" class="detail" aria-labelledby="dName">
+    <button type="button" class="icon-btn close" data-close aria-label="Kapat"><svg class="icon"><use href="#i-close"/></svg></button>
+    <img id="dImg" src="" alt="" width="480" height="360">
+    <div class="detail-body">
+      <div class="detail-top"><h2 id="dName"></h2><span class="price" id="dPrice"></span></div>
+      <div class="chips" id="dChips"></div>
+      <p id="dDesc"></p>
+      <p class="detail-note">Siparişiniz için lütfen garsona iletin.</p>
     </div>
   </dialog>
 
-  <!-- Wi-Fi & Görünüm (Tema) Ayarları Modal -->
-  <dialog id="wifiDialog" class="sheet-dialog" closedby="any" aria-labelledby="wifiDialogTitle">
-    <div class="dialog-body">
-      <div class="dialog-header-row">
-        <h2 id="wifiDialogTitle" class="dialog-title">Wi-Fi &amp; Görünüm Ayarları</h2>
-        <button type="button" class="dialog-close-btn dialog-close-btn--inline" command="close" commandfor="wifiDialog" aria-label="Ayarları kapat">&times;</button>
-      </div>
-      <p class="dialog-desc">Aura Coffee misafirleri için yüksek hızlı kablosuz internet ve ekran teması ayarları:</p>
-
-      <div class="wifi-box">
-        <span class="wifi-label">Ağ Adı (SSID)</span>
-        <span class="wifi-val">AuraCoffee_Guest</span>
-        <span class="wifi-label">Wi-Fi Şifresi</span>
-        <code id="wifiPass" class="wifi-val">aura2026coffee</code>
-
-        <!-- Copy Button Pattern -->
-        <span class="copy">
-          <button type="button" class="copy-button" command="--copy" commandfor="wifiPass" aria-label="Wi-Fi şifresini kopyala">
-            <i class="fa-regular fa-copy icon-copy" aria-hidden="true"></i>
-            <i class="fa-solid fa-check icon-check" aria-hidden="true"></i>
-            <span>Şifreyi Kopyala</span>
-          </button>
-          <span class="copy-tip" role="status"></span>
-        </span>
-      </div>
-
-      <!-- 3-State Theme Selector in Settings Surface (dark-mode-toggle) -->
-      <fieldset class="theme-fieldset">
-        <legend>Menü Teması (Görünüm)</legend>
-        <div class="theme-options">
-          <label class="theme-option">
-            <input type="radio" name="themeChoice" value="system" checked>
-            <span id="systemThemeLabel">Sistem</span>
-          </label>
-          <label class="theme-option">
-            <input type="radio" name="themeChoice" value="light">
-            <span>Aydınlık</span>
-          </label>
-          <label class="theme-option">
-            <input type="radio" name="themeChoice" value="dark">
-            <span>Karanlık</span>
-          </label>
+  <!-- Wi-Fi ve görünüm -->
+  <dialog id="sheet" aria-labelledby="sTitle">
+    <button type="button" class="icon-btn close" data-close aria-label="Kapat"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="sheet">
+      <h2 id="sTitle">Wi-Fi ve görünüm</h2>
+      <dl class="wifi">
+        <dt>Ağ adı</dt><dd>AuraCoffee_Guest</dd>
+        <dt>Şifre</dt><dd id="wifiPass">aura2026coffee</dd>
+      </dl>
+      <button type="button" class="btn btn-primary" id="copyPass"><svg class="icon"><use href="#i-copy"/></svg> Şifreyi kopyala</button>
+      <fieldset>
+        <legend>Tema</legend>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="theme" value="system" checked><span>Sistem</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Açık</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Koyu</span></label>
         </div>
       </fieldset>
     </div>
   </dialog>
 
-  <!-- Toast Popover Container (persistent-toast-notifications) -->
-  <div class="toast-region" role="region" aria-label="Bildirimler">
-    <div id="toastPopover" popover="manual" class="toast-popover">
-      <span id="toastText"></span>
-      <button type="button" class="toast-close" popovertarget="toastPopover" popovertargetaction="hide" aria-label="Bildirimi kapat">&times;</button>
-    </div>
-  </div>
-
-  <p class="sr-only">Ekran okuyucu bildirimleri</p>
-  <div id="srAnnouncer" aria-live="polite" class="sr-only"></div>
-
-  <script type="module">
-    // Conditional Popover polyfill only when native support is missing
-    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-      import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
-    }
-  </script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // =========================================================================
-    // 1. Top-Layer Exit Support Probe & Safe Closing (animate-to-from-top-layer)
-    // =========================================================================
-    let supportsDisplayTransition;
-    function canTransitionDisplay() {
-      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
-      if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
-        return false;
-      }
-      const probe = document.createElement("div");
-      probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
-      document.body.appendChild(probe);
-      getComputedStyle(probe).display;
-      probe.style.display = "none";
-      supportsDisplayTransition = getComputedStyle(probe).display === "block";
-      probe.remove();
-      return supportsDisplayTransition;
-    }
+  /* ============================================================
+     MENÜ VERİSİ — fiyat, ürün ya da kategori eklemek/değiştirmek
+     için sadece bu bölümü düzenlemek yeterli.
+     ============================================================ */
+  const CATEGORIES = [
+    { id: "sicak", title: "Sıcak İçecekler", sub: "Kahve, çay ve kış klasikleri" },
+    { id: "soguk", title: "Soğuk İçecekler", sub: "Buzlu kahve, limonata ve çaylar" },
+    { id: "meyve", title: "Meyve Suları & Smoothie", sub: "Günlük taze sıkım" }
+  ];
 
-    function supportsTopLayerExit() {
-      return window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay();
-    }
+  const ITEMS = [
+    // --- Sıcak ---
+    { cat: "sicak", name: "Geleneksel Türk Kahvesi", price: 65, tag: "Geleneksel", chips: ["Fincan", "Sade / Orta / Şekerli"], img: "turk-kahvesi", desc: "Bakır cezvede, közde pişen klasik Türk kahvesi. Tercihinize göre sade, orta ya da şekerli." },
+    { cat: "sicak", name: "Damla Sakızlı Türk Kahvesi", price: 75, tag: "Aromalı", chips: ["Bakır cezve", "Aromalı"], img: "damla-sakizli-kahve", desc: "Damla sakızının hafif reçineli aromasıyla zenginleşen, bakır cezvede pişmiş Türk kahvesi." },
+    { cat: "sicak", name: "Rize Özel Harman Çay", price: 35, tag: "Taze dem", chips: ["İnce belli bardak"], img: "rize-cay", desc: "Rize'nin özel harman çayı, ince belli bardakta taze demlenmiş olarak servis edilir." },
+    { cat: "sicak", name: "Caffè Latte", price: 95, tag: "Favori", chips: ["250 ml", "Latte art"], img: "caffe-latte", desc: "Çift shot espresso ve ipek gibi buharlanmış süt. Yumuşak içimli, latte art ile servis." },
+    { cat: "sicak", name: "Cappuccino", price: 95, tag: "Klasik", chips: ["200 ml", "Yoğun köpüklü"], img: "cappuccino", desc: "Eşit parça espresso, sıcak süt ve yoğun süt köpüğü. Klasik İtalyan dengesi." },
+    { cat: "sicak", name: "Caramel Macchiato", price: 110, tag: "Şefin seçimi", chips: ["300 ml", "Katmanlı"], img: "caramel-macchiato", desc: "Vanilyalı süt, espresso ve üzerinde karamel sosuyla katmanlı, tatlı bir içim." },
+    { cat: "sicak", name: "Belçika Sıcak Çikolatası", price: 120, tag: "Tatlı kaçamak", chips: ["250 ml", "Gerçek çikolata"], img: "sicak-cikolata", desc: "Eritilmiş gerçek Belçika çikolatası ve sıcak sütle hazırlanan yoğun, kadifemsi çikolata." },
+    { cat: "sicak", name: "Geleneksel Dağ Sahlebi", price: 110, tag: "Kış özel", chips: ["250 ml", "Hakiki sahlep"], img: "sahlep", desc: "Hakiki sahlep tozuyla pişirilen, üzerine tarçın serpilen kışın vazgeçilmez içeceği." },
 
-    async function closeTopLayer(dialogEl) {
-      if (!dialogEl.open) return;
-      if (!supportsTopLayerExit()) {
-        dialogEl.setAttribute("data-closing", "");
-        const animations = dialogEl.getAnimations({ subtree: true });
-        if (animations.length > 0) {
-          await Promise.race([
-            Promise.allSettled(animations.map((a) => a.finished)),
-            new Promise((resolve) => setTimeout(resolve, 600))
-          ]);
-        }
-        if (!dialogEl.hasAttribute("data-closing")) return;
-        dialogEl.removeAttribute("data-closing");
-      }
-      dialogEl.close();
-    }
+    // --- Soğuk ---
+    { cat: "soguk", name: "Ev Yapımı Naneli Limonata", price: 90, tag: "Ev yapımı", chips: ["380 ml", "El yapımı"], img: "naneli-limonata", desc: "Taze limon, nane yaprakları ve buzla her gün evde hazırlanan ferahlatıcı limonata." },
+    { cat: "soguk", name: "Çilekli Ev Yapımı Limonata", price: 105, tag: "Favori", chips: ["380 ml", "Meyveli"], img: "cilekli-limonata", desc: "Ezilmiş taze çilek ve limonun ekşi-tatlı dengesi. Buz gibi servis edilir." },
+    { cat: "soguk", name: "Iced Latte", price: 105, tag: "Soğuk kahve", chips: ["350 ml", "Buzlu"], img: "iced-latte", desc: "Çift shot espresso, soğuk süt ve bol buz. Sıcak günlerin yumuşak kahvesi." },
+    { cat: "soguk", name: "Cold Brew", price: 115, tag: "Artisan", chips: ["300 ml", "16 saat demleme", "Düşük asidite"], img: "cold-brew", desc: "16 saat soğuk suyla demlenen kahve. Pürüzsüz, düşük asiditeli ve yoğun aromalı." },
+    { cat: "soguk", name: "Iced Caramel Macchiato", price: 120, tag: "Popüler", chips: ["380 ml", "Katmanlı"], img: "iced-caramel-macchiato", desc: "Buz üzerinde süt, vanilya, espresso ve karamel katmanları." },
+    { cat: "soguk", name: "Berry Hibiscus Refresher", price: 110, tag: "Refresher", chips: ["400 ml", "Şekersiz"], img: "berry-hibiscus", desc: "Hibiskus çayı ve orman meyveleriyle hazırlanan, ferahlatıcı ve şekersiz serinletici." },
+    { cat: "soguk", name: "Şeftalili Soğuk Çay", price: 85, tag: "Soğuk çay", chips: ["380 ml", "Gerçek çay demi"], img: "seftali-icetea", desc: "Gerçek çay demi ve şeftali ile hazırlanan, buz gibi servis edilen ice tea." },
+    { cat: "soguk", name: "Doğal Maden Suyu", price: 45, tag: "Doğal kaynak", chips: ["200 ml", "Sade / Limonlu"], img: "maden-suyu", desc: "Mineral bakımından zengin doğal maden suyu. Sade ya da limonlu tercih edebilirsiniz." },
 
-    document.querySelectorAll("dialog.sheet-dialog").forEach((dlg) => {
-      dlg.addEventListener("cancel", (event) => {
-        event.preventDefault();
-        closeTopLayer(dlg);
-      });
+    // --- Meyve ---
+    { cat: "meyve", name: "Taze Sıkma Portakal Suyu", price: 110, tag: "Taze sıkım", chips: ["330 ml", "Şekersiz"], img: "portakal-suyu", desc: "Günlük sıkılan sulu Finike portakalları. Katkısız, şekersiz ve %100 doğal." },
+    { cat: "meyve", name: "Taze Sıkma Nar Suyu", price: 140, tag: "Popüler", chips: ["330 ml", "Antioksidan"], img: "nar-suyu", desc: "Mevsiminde toplanmış narlardan elde edilen yoğun lezzetli, saf meyve suyu." },
+    { cat: "meyve", name: "Yeşil Detoks", price: 135, tag: "Detoks", chips: ["350 ml", "Fit"], img: "yesil-detoks", desc: "Granny Smith elma, salatalık, ıspanak, nane, kereviz sapı ve taze limon suyu." },
+    { cat: "meyve", name: "Atom Enerji Mix", price: 150, tag: "Enerji", chips: ["350 ml", "Zencefilli"], img: "atom-mix", desc: "Portakal suyu, taze havuç, Amasya elması, zencefil özütü ve organik çiçek balı." },
+    { cat: "meyve", name: "Çilek & Muz Smoothie", price: 145, tag: "Özel", chips: ["400 ml", "Chia tohumlu"], img: "cilek-muz-smoothie", desc: "Taze çilek, yerli muz, süzme yoğurt, chia tohumu ve hafif vanilya özütü." },
+    { cat: "meyve", name: "Orman Meyveleri Smoothie", price: 150, tag: "Orman meyvesi", chips: ["400 ml", "Ekşi & tatlı"], img: "orman-meyveleri-smoothie", desc: "Yaban mersini, böğürtlen, ahududu ve çilekle hazırlanan süper gıda dolu smoothie." },
+    { cat: "meyve", name: "Tropikal Rüya", price: 155, tag: "Egzotik", chips: ["400 ml", "Mango & ananas", "Vegan"], img: "tropikal-ruya", desc: "Mango ve ananasın egzotik buluşması. Süt ürünü içermez, vegan." },
+    { cat: "meyve", name: "Zencefilli Havuç & Elma", price: 125, tag: "Taze", chips: ["330 ml", "A vitamini"], img: "havuc-elma", desc: "Taze havuç, Amasya elması ve hafif zencefil. Doğal tatlılıkta, canlandırıcı." }
+  ];
+
+  /* ============================================================
+     Uygulama
+     ============================================================ */
+  const $ = (s, r = document) => r.querySelector(s);
+  const fmt = n => n + " ₺";
+  const norm = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
+
+  const menuEl = $("#menu"), tabsEl = $("#tabs"), emptyEl = $("#empty");
+
+  function itemHTML(it, i) {
+    return `<li><button type="button" class="item" data-i="${i}">
+      <img class="thumb" src="images/${it.img}.webp" alt="" width="104" height="104" loading="${i < 4 ? "eager" : "lazy"}" decoding="async">
+      <span class="item-body">
+        <span class="item-top"><span class="item-name">${it.name}</span><span class="leader" aria-hidden="true"></span><span class="price">${fmt(it.price)}</span></span>
+        <span class="item-desc">${it.desc}</span>
+        <span class="tag">${it.tag}</span>
+      </span></button></li>`;
+  }
+
+  function render() {
+    menuEl.innerHTML = CATEGORIES.map(c => `
+      <section class="section" id="${c.id}" aria-labelledby="h-${c.id}">
+        <div class="section-head"><h2 id="h-${c.id}">${c.title}</h2><p>${c.sub}</p></div>
+        <ul class="items">${ITEMS.map((it, i) => it.cat === c.id ? itemHTML(it, i) : "").join("")}</ul>
+      </section>`).join("");
+    tabsEl.innerHTML = CATEGORIES.map(c => `<button type="button" class="tab" data-target="${c.id}">${c.title.replace(" & Smoothie", "")}</button>`).join("");
+  }
+  render();
+
+  /* Sekmeler: tıklayınca bölüme kay, kaydırırken aktif sekmeyi güncelle */
+  const tabs = [...tabsEl.children];
+  tabsEl.addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if (!b) return;
+    $("#" + b.dataset.target).scrollIntoView();
+  });
+  const setActive = id => tabs.forEach(t => {
+    const on = t.dataset.target === id;
+    if (on) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
+    if (on) t.scrollIntoView({ block: "nearest", inline: "center" });
+  });
+  let current = null;
+  function spy() {
+    const line = innerHeight * 0.3;
+    let id = CATEGORIES[0].id;
+    document.querySelectorAll(".section:not([hidden])").forEach(s => { if (s.getBoundingClientRect().top <= line) id = s.id; });
+    if (id !== current) { current = id; setActive(id); }
+  }
+  addEventListener("scroll", spy, { passive: true });
+  spy();
+
+  /* Arama */
+  $("#q").addEventListener("input", e => {
+    const q = norm(e.target.value.trim());
+    let shown = 0;
+    document.querySelectorAll(".item").forEach(btn => {
+      const it = ITEMS[btn.dataset.i];
+      const hit = !q || norm(it.name + " " + it.desc + " " + it.tag + " " + it.chips.join(" ")).includes(q);
+      btn.parentElement.hidden = !hit; if (hit) shown++;
     });
+    document.querySelectorAll(".section").forEach(s => { s.hidden = !s.querySelector("li:not([hidden])"); });
+    emptyEl.classList.toggle("show", shown === 0);
+  });
 
-    // Ensure close buttons also animate exit when overlay/discrete display transition lacks native support
-    document.addEventListener("click", (event) => {
-      const btn = event.target.closest('button[command="close"][commandfor]');
-      if (!btn || supportsTopLayerExit()) return;
-      const target = document.getElementById(btn.getAttribute("commandfor"));
-      if (target instanceof HTMLDialogElement && target.open) {
-        event.preventDefault();
-        closeTopLayer(target);
-      }
-    });
+  /* Ürün detayı */
+  const detail = $("#detail");
+  menuEl.addEventListener("click", e => {
+    const btn = e.target.closest(".item"); if (!btn) return;
+    const it = ITEMS[btn.dataset.i];
+    $("#dImg").src = `images/${it.img}.webp`; $("#dImg").alt = it.name;
+    $("#dName").textContent = it.name; $("#dPrice").textContent = fmt(it.price);
+    $("#dDesc").textContent = it.desc;
+    $("#dChips").innerHTML = [it.tag, ...it.chips].map(c => `<span>${c}</span>`).join("");
+    detail.showModal();
+  });
 
-    // Fallback for browsers without <dialog closedby="any">
-    if (!("closedBy" in HTMLDialogElement.prototype)) {
-      const outside = (e, dialog) => {
-        const r = dialog.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
-      for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
-        let pressedOutside = false;
-        dlg.addEventListener("pointerdown", (e) => {
-          pressedOutside = outside(e, dlg);
-        });
-        dlg.addEventListener("pointerup", (e) => {
-          if (pressedOutside && outside(e, dlg)) closeTopLayer(dlg);
-        });
-      }
-    }
+  /* Diyaloglar: kapatma düğmesi ve boşluğa tıklama */
+  document.querySelectorAll("dialog").forEach(d => {
+    d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+  });
+  const sheet = $("#sheet");
+  ["openSheet", "openSheet2"].forEach(id => $("#" + id).addEventListener("click", () => sheet.showModal()));
 
-    // Fallback for Invoker Commands (command="show-modal" / command="close")
-    if (!("commandForElement" in HTMLButtonElement.prototype)) {
-      document.addEventListener("click", (event) => {
-        const btn = event.target.closest("button[command][commandfor]");
-        if (!btn) return;
-        const cmd = btn.getAttribute("command");
-        const target = document.getElementById(btn.getAttribute("commandfor"));
-        if (!target) return;
-        if (cmd === "show-modal" && typeof target.showModal === "function") {
-          target.showModal();
-        } else if (cmd === "close" && target instanceof HTMLDialogElement) {
-          closeTopLayer(target);
-        }
-      });
-    }
+  /* Tema */
+  const root = document.documentElement;
+  const saved = (() => { try { return localStorage.getItem("aura-theme") || "system"; } catch (e) { return "system"; } })();
+  $(`input[name=theme][value=${saved}]`).checked = true;
+  document.querySelectorAll("input[name=theme]").forEach(r => r.addEventListener("change", () => {
+    if (r.value === "system") delete root.dataset.theme; else root.dataset.theme = r.value;
+    try { r.value === "system" ? localStorage.removeItem("aura-theme") : localStorage.setItem("aura-theme", r.value); } catch (e) {}
+  }));
 
-    // =========================================================================
-    // 2. Accessible Toast Popover (persistent-toast-notifications)
-    // =========================================================================
-    const toastPopover = document.getElementById("toastPopover");
-    const toastText = document.getElementById("toastText");
-    const srAnnouncer = document.getElementById("srAnnouncer");
-    let toastTimer = null;
-    let toastTrigger = null;
-
-    function announceText(msg) {
-      if (typeof document.ariaNotify === "function") {
-        document.ariaNotify(msg);
-      } else {
-        srAnnouncer.textContent = "";
-        requestAnimationFrame(() => {
-          srAnnouncer.textContent = msg;
-        });
-      }
-    }
-
-    function showToast(msg, triggerEl = null) {
-      // Never surface a toast while any modal dialog is open
-      if (document.querySelector("dialog[open]")) return;
-
-      toastTrigger = triggerEl || document.activeElement;
-      toastText.textContent = msg;
-      announceText(msg);
-
-      try {
-        if (!toastPopover.matches(":popover-open") && !toastPopover.classList.contains(":popover-open")) {
-          toastPopover.showPopover();
-        }
-      } catch {
-        toastPopover.setAttribute("open", "");
-      }
-
-      clearTimeout(toastTimer);
-      scheduleToastHide();
-    }
-
-    function scheduleToastHide() {
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        if (toastPopover.contains(document.activeElement)) {
-          scheduleToastHide();
-          return;
-        }
-        try {
-          toastPopover.hidePopover();
-        } catch {
-          toastPopover.removeAttribute("open");
-        }
-      }, 3200);
-    }
-
-    toastPopover.addEventListener("toggle", (e) => {
-      if (e.newState === "closed") {
-        clearTimeout(toastTimer);
-        if (toastPopover.contains(document.activeElement) && toastTrigger && typeof toastTrigger.focus === "function") {
-          toastTrigger.focus();
-        }
-      }
-    });
-
-    toastPopover.addEventListener("focusout", () => {
-      if (!toastPopover.contains(document.activeElement)) {
-        scheduleToastHide();
-      }
-    });
-
-    // =========================================================================
-    // 3. Copy Button Logic (copy-button)
-    // =========================================================================
-    const copyTimers = new WeakMap();
-    let lastCopyMessage = "";
-
-    function legacyCopy(text) {
-      const field = Object.assign(document.createElement("textarea"), { value: text });
-      field.setAttribute("readonly", "");
-      field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
-      document.body.append(field);
-      field.select();
-      try {
-        return document.execCommand("copy");
-      } finally {
-        field.remove();
-      }
-    }
-
-    function reportCopy(button, ok) {
-      const tip = button.nextElementSibling;
-      clearTimeout(copyTimers.get(button));
-      button.removeAttribute("data-copied");
-      button.removeAttribute("data-failed");
-
-      let message = ok ? "Kopyalandı" : "Kopyalanamadı";
-      if (message === lastCopyMessage) message += "\u00A0";
-      lastCopyMessage = message;
-
-      tip.textContent = "";
-      void button.offsetWidth;
-      button.setAttribute(ok ? "data-copied" : "data-failed", "");
-      requestAnimationFrame(() => {
-        tip.textContent = message;
-      });
-
-      copyTimers.set(button, setTimeout(() => {
-        button.removeAttribute("data-copied");
-        button.removeAttribute("data-failed");
-        tip.textContent = "";
-      }, 2200));
-    }
-
-    async function handleCopy(button, target) {
-      const text = target.matches("input, textarea") ? target.value : target.innerText.trim();
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        reportCopy(button, true);
-      } catch {
-        if (legacyCopy(text)) {
-          reportCopy(button, true);
-        } else {
-          reportCopy(button, false);
-        }
-      }
-    }
-
-    document.addEventListener("command", (event) => {
-      if (event.command && event.command.startsWith("--copy")) {
-        handleCopy(event.source, event.target);
-      }
-    }, true);
-
-    if (!("CommandEvent" in window)) {
-      document.addEventListener("click", (event) => {
-        const button = event.target.closest('button[command^="--copy"]');
-        if (!button) return;
-        const target = document.getElementById(button.getAttribute("commandfor"));
-        if (target) handleCopy(button, target);
-      });
-    }
-
-    // =========================================================================
-    // 4. 3-State Theme Settings Sync (dark-mode-toggle)
-    // =========================================================================
-    const metaScheme = document.querySelector('meta[name="color-scheme"]');
-    const systemLabelEl = document.getElementById("systemThemeLabel");
-    const themeRadios = document.querySelectorAll('input[name="themeChoice"]');
-    const osDarkQuery = matchMedia("(prefers-color-scheme: dark)");
-
-    function updateSystemLabel() {
-      systemLabelEl.textContent = osDarkQuery.matches ? "Sistem (Karanlık)" : "Sistem (Aydınlık)";
-    }
-
-    function syncThemeUI() {
-      let stored = null;
-      try {
-        stored = localStorage.getItem("color-scheme");
-      } catch {}
-      const effective = (stored === "light" || stored === "dark") ? stored : "system";
-      metaScheme.content = effective === "system" ? "light dark" : effective;
-      themeRadios.forEach((radio) => {
-        radio.checked = radio.value === effective;
-      });
-      updateSystemLabel();
-    }
-
-    themeRadios.forEach((radio) => {
-      radio.addEventListener("change", () => {
-        const val = radio.value;
-        try {
-          if (val === "system") {
-            localStorage.removeItem("color-scheme");
-          } else {
-            localStorage.setItem("color-scheme", val);
-          }
-        } catch {}
-        metaScheme.content = val === "system" ? "light dark" : val;
-      });
-    });
-
-    osDarkQuery.addEventListener("change", updateSystemLabel);
-    window.addEventListener("storage", (e) => {
-      if (e.key === "color-scheme") syncThemeUI();
-    });
-    syncThemeUI();
-
-    // =========================================================================
-    // 5. Drink Detail Dialog & Menu Filtering (group-element-transitions)
-    // =========================================================================
-    const itemDialog = document.getElementById("itemDialog");
-    const dialogItemImg = document.getElementById("dialogItemImg");
-    const dialogItemTitle = document.getElementById("dialogItemTitle");
-    const dialogItemDesc = document.getElementById("dialogItemDesc");
-    const dialogItemMeta = document.getElementById("dialogItemMeta");
-    const dialogItemPrice = document.getElementById("dialogItemPrice");
-    let lastCardTrigger = null;
-
-    document.querySelectorAll(".menu-card .card-trigger").forEach((trigger) => {
-      trigger.addEventListener("click", () => {
-        const card = trigger.closest(".menu-card");
-        if (!card) return;
-        lastCardTrigger = trigger;
-        dialogItemImg.src = card.dataset.img;
-        dialogItemImg.alt = card.dataset.name;
-        dialogItemTitle.textContent = card.dataset.name;
-        dialogItemDesc.textContent = card.dataset.desc;
-        dialogItemMeta.textContent = card.dataset.meta;
-        dialogItemPrice.textContent = card.dataset.price;
-        itemDialog.showModal();
-      });
-    });
-
-    itemDialog.addEventListener("close", () => {
-      const val = itemDialog.returnValue;
-      itemDialog.returnValue = "";
-      if (val === "liked") {
-        // Show toast ONLY after dialog has closed
-        requestAnimationFrame(() => {
-          showToast("Harika seçim! Sipariş için lütfen garsona iletiniz.", lastCardTrigger);
-        });
-      }
-    });
-
-    document.getElementById("waiterBtn").addEventListener("click", (e) => {
-      showToast("Garson masanıza yönlendirildi! En kısa sürede yanınızda.", e.currentTarget);
-    });
-
-    // Category tabs + live search
-    const searchInput = document.getElementById("searchInput");
-    const allCards = document.querySelectorAll(".menu-card");
-    const allSections = document.querySelectorAll(".menu-section");
-    const catButtons = document.querySelectorAll(".category-pill");
-    const noResults = document.getElementById("noResults");
-    let currentCategory = "all";
-
-    function applyFilter() {
-      const query = searchInput.value.toLowerCase().trim();
-      let visibleCount = 0;
-
-      allCards.forEach((card) => {
-        const matchesCat = currentCategory === "all" || card.dataset.category === currentCategory;
-        const matchesText = query === "" || card.textContent.toLowerCase().includes(query);
-        const show = matchesCat && matchesText;
-        card.style.display = show ? "grid" : "none";
-        if (show) visibleCount++;
-      });
-
-      allSections.forEach((sec) => {
-        const hasVisible = Array.from(sec.querySelectorAll(".menu-card")).some(
-          (c) => c.style.display !== "none"
-        );
-        sec.style.display = hasVisible ? "block" : "none";
-      });
-
-      noResults.style.display = visibleCount === 0 ? "block" : "none";
-    }
-
-    catButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentCategory = btn.dataset.cat;
-        catButtons.forEach((b) => {
-          const isActive = b === btn;
-          b.classList.toggle("active", isActive);
-          b.setAttribute("aria-pressed", String(isActive));
-        });
-
-        if (document.startViewTransition) {
-          document.startViewTransition(() => applyFilter());
-        } else {
-          applyFilter();
-        }
-      });
-    });
-
-    searchInput.addEventListener("input", applyFilter);
+  /* Bildirim + Wi-Fi şifresini kopyala */
+  const toast = $("#toast"); let tt;
+  function say(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), 2200); }
+  $("#copyPass").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("#wifiPass").textContent); say("Şifre kopyalandı"); }
+    catch (e) { say("Kopyalanamadı, şifreyi elle girin"); }
+  });
   </script>
 </body>
 </html>
