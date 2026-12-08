@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Coffee &amp; Lounge | Menü</title>
-  <meta name="description" content="Aura Coffee &amp; Lounge dijital menüsü: Türk kahvesi, espresso bazlı kahveler, ev yapımı limonatalar, taze sıkılmış meyve suları ve smoothie'ler.">
+  <meta name="description" content="Aura Coffee &amp; Lounge dijital menüsü: kahveler, çaylar, limonatalar, gazlı içecekler, taze sıkılmış meyve suları, smoothie ve milkshake çeşitleri.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FAF3E8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1A1310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F2F5EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1F21" media="(prefers-color-scheme: dark)">
   <script>
     /* Kayıtlı tema tercihini sayfa çizilmeden uygula (yanıp sönmeyi önler) */
     try {
@@ -17,159 +17,137 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ---------- Tokenlar ---------- */
     :root {
       color-scheme: light dark;
-      --bg: #FAF3E8;
+      --bg: #F2F5EF;
       --surface: #FFFFFF;
-      --surface-2: #F2E7D6;
-      --ink: #2A1D16;
-      --muted: #6B5A4E;
-      --line: #E2D3BC;
-      --accent: #A8451F;
-      --accent-ink: #FFFFFF;
-      --accent-soft: #F6DFD0;
-      --scrim: rgba(26, 17, 12, .55);
-      --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-      --font-body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --radius: 14px;
-      --shadow: 0 1px 2px rgba(42, 29, 22, .08), 0 8px 24px rgba(42, 29, 22, .08);
+      --surface-2: #E4EBE3;
+      --ink: #10282A;
+      --muted: #4A6264;
+      --line: #D2DDD3;
+      --accent: #B24A08;          /* metin / vurgu */
+      --accent-fill: #F2A93B;     /* dolgu */
+      --accent-fill-ink: #10282A;
+      --accent-soft: #FBE7C6;
+      --hero: #0E2F31;
+      --scrim: rgba(8, 28, 30, .72);
+      --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+      --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --radius: 18px;
+      --shadow: 0 1px 2px rgba(16, 40, 42, .08), 0 10px 28px rgba(16, 40, 42, .1);
       --ease: cubic-bezier(.2, .7, .2, 1);
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #1A1310; --surface: #251B16; --surface-2: #2F231C;
-        --ink: #F3E9DC; --muted: #BDAA97; --line: #43332A;
-        --accent: #E58A5B; --accent-ink: #1A1310; --accent-soft: #3C261B;
-        --scrim: rgba(0, 0, 0, .65);
-        --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+        --bg: #0B1F21; --surface: #132B2D; --surface-2: #1B3A3C;
+        --ink: #EAF3EE; --muted: #9DB7B5; --line: #26494B;
+        --accent: #F5B547; --accent-soft: #3A2E14; --hero: #0E2F31;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .35);
       }
     }
     :root[data-theme="dark"] {
-      --bg: #1A1310; --surface: #251B16; --surface-2: #2F231C;
-      --ink: #F3E9DC; --muted: #BDAA97; --line: #43332A;
-      --accent: #E58A5B; --accent-ink: #1A1310; --accent-soft: #3C261B;
-      --scrim: rgba(0, 0, 0, .65);
-      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+      --bg: #0B1F21; --surface: #132B2D; --surface-2: #1B3A3C;
+      --ink: #EAF3EE; --muted: #9DB7B5; --line: #26494B;
+      --accent: #F5B547; --accent-soft: #3A2E14; --hero: #0E2F31;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .35);
     }
     :root[data-theme="light"] { color-scheme: light; }
     :root[data-theme="dark"] { color-scheme: dark; }
 
     /* ---------- Temel ---------- */
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font: 400 1rem/1.5 var(--font-body);
-      -webkit-font-smoothing: antialiased;
-    }
-    img { display: block; max-width: 100%; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--font-body); -webkit-font-smoothing: antialiased; }
+    img, svg { display: block; max-width: 100%; }
     button { font: inherit; color: inherit; cursor: pointer; }
     h1, h2, h3, p, ul { margin: 0; }
     ul { padding: 0; list-style: none; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
     .icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-    .wrap { width: min(100% - 2.5rem, 1040px); margin-inline: auto; }
-
-    /* ---------- Üst bar ---------- */
-    .topbar { display: flex; align-items: center; justify-content: space-between; padding-block: 1rem .75rem; }
-    .brand { font: 700 1.5rem/1 var(--font-display); letter-spacing: .01em; }
-    .brand small { display: block; margin-top: .35rem; font: 500 .75rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-    .icon-btn {
-      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-      background: var(--surface); border: 1px solid var(--line); transition: background .2s var(--ease), border-color .2s var(--ease);
-    }
-    .icon-btn:hover { border-color: var(--accent); }
+    .wrap { width: min(100% - 2rem, 1120px); margin-inline: auto; }
 
     /* ---------- Hero ---------- */
-    .hero { position: relative; border-radius: calc(var(--radius) + 6px); overflow: hidden; min-height: 220px; display: flex; align-items: flex-end; isolation: isolate; }
-    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-    .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--scrim) 0%, rgba(0,0,0,0) 70%); }
-    .hero-text { padding: 1.25rem; color: #FFF8EE; }
-    .hero h1 { font: 700 clamp(1.75rem, 6vw, 2.75rem)/1.1 var(--font-display); text-wrap: balance; }
-    .hero p { margin-top: .4rem; max-width: 36ch; opacity: .92; text-wrap: pretty; }
-    .open-now { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1rem; color: var(--muted); font-size: .9375rem; }
-    .open-now span { display: inline-flex; align-items: center; gap: .4rem; }
+    .hero { position: relative; isolation: isolate; color: #F4FAF6; background: var(--hero); overflow: hidden; }
+    .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; opacity: .55; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(14,47,49,.55) 0%, var(--scrim) 100%); }
+    .rings { position: absolute; right: -90px; top: 50%; translate: 0 -50%; width: 420px; height: 420px; z-index: -1; color: #F2A93B; opacity: .5; pointer-events: none; }
+    .rings circle { fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .hero-in { padding-block: 1rem 2.25rem; min-height: 340px; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: .6rem; font: 800 1.25rem/1 var(--font-display); letter-spacing: .01em; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; background: #F2A93B; box-shadow: 0 0 0 4px rgba(242,169,59,.28), 0 0 0 9px rgba(242,169,59,.14); margin-right: .4rem; }
+    .icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); color: #F4FAF6; transition: background .2s var(--ease); }
+    .icon-btn:hover { background: rgba(255,255,255,.24); }
+    .hero h1 { font: 800 clamp(2.5rem, 11vw, 5rem)/.95 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+    .hero h1 em { font-style: normal; color: #F2A93B; }
+    .hero p.lead { margin-top: .9rem; max-width: 34ch; font-size: 1.0625rem; opacity: .92; text-wrap: pretty; }
+    .facts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+    .facts span { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .8rem; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); font-size: .9375rem; font-weight: 500; }
 
     /* ---------- Sabit kategori çubuğu ---------- */
-    .tabbar { position: sticky; top: 0; z-index: 10; margin-top: 1.25rem; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-    .tabs { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; }
+    .tabbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .tabs { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; padding-block: .6rem; }
     .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      position: relative; flex: none; min-height: 48px; padding: 0 .9rem; border: 0; background: none;
-      font-weight: 600; color: var(--muted); white-space: nowrap; transition: color .2s var(--ease);
-    }
-    .tab::after { content: ""; position: absolute; left: .9rem; right: .9rem; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); transform: scaleX(0); transition: transform .25s var(--ease); }
-    .tab[aria-current="true"] { color: var(--ink); }
-    .tab[aria-current="true"]::after { transform: scaleX(1); }
-    .tab:hover { color: var(--ink); }
+    .tab { flex: none; min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; color: var(--muted); white-space: nowrap; transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+    .tab:hover { border-color: var(--accent); color: var(--ink); }
+    .tab[aria-current="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-fill-ink); }
 
     /* ---------- Arama ---------- */
-    .search { position: relative; margin-block: 1.25rem .5rem; }
-    .search .icon { position: absolute; left: 1rem; top: 50%; translate: 0 -50%; color: var(--muted); pointer-events: none; }
-    .search input {
-      width: 100%; height: 48px; padding: 0 1rem 0 2.75rem; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--line); color: var(--ink); font: inherit;
-    }
+    .search { position: relative; margin-block: 1.25rem .25rem; }
+    .search .icon { position: absolute; left: 1.1rem; top: 50%; translate: 0 -50%; color: var(--muted); pointer-events: none; }
+    .search input { width: 100%; height: 52px; padding: 0 1.1rem 0 3rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font: inherit; }
     .search input::placeholder { color: var(--muted); opacity: 1; }
     .search input:focus-visible { outline-offset: 0; border-radius: 999px; }
 
-    /* ---------- Menü bölümleri ---------- */
-    .section { padding-top: 2rem; }
-    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .75rem; margin-bottom: .25rem; border-bottom: 2px solid var(--ink); }
-    .section-head h2 { font: 700 1.625rem/1.2 var(--font-display); }
-    .section-head p { color: var(--muted); font-size: .9375rem; text-align: right; text-wrap: balance; }
-    .items { display: grid; column-gap: 2.5rem; }
-    .item {
-      display: grid; grid-template-columns: 88px 1fr; gap: 1rem; align-items: start; width: 100%; padding: .9rem 0; text-align: left;
-      background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; transition: background .2s var(--ease);
-    }
-    .item:hover .item-name { color: var(--accent); }
-    .item:active { background: var(--surface-2); }
-    .thumb { width: 88px; aspect-ratio: 1; border-radius: var(--radius); object-fit: cover; background: var(--surface-2); }
-    .item-body { min-width: 0; }
-    .item-top { display: flex; align-items: baseline; gap: .5rem; }
-    .item-name { font: 700 1.0625rem/1.3 var(--font-body); transition: color .2s var(--ease); text-wrap: balance; }
-    .leader { flex: 1; min-width: 1rem; border-bottom: 2px dotted var(--line); translate: 0 -.25rem; }
-    .price { font: 700 1.0625rem/1.3 var(--font-display); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--accent); }
-    .item-desc { margin-top: .25rem; color: var(--muted); font-size: .9375rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .tag { display: inline-block; margin-top: .5rem; padding: .15rem .6rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .8125rem; font-weight: 600; }
+    /* ---------- Bölümler ve kartlar ---------- */
+    .section { padding-top: 2.25rem; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .section-head h2 { font: 800 1.75rem/1.1 var(--font-display); letter-spacing: -.01em; }
+    .section-head p { color: var(--muted); font-size: .9375rem; white-space: nowrap; }
+    .items { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+    .card { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease); }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--accent); }
+    .media { position: relative; aspect-ratio: 1; background: var(--surface-2); }
+    .media img { width: 100%; height: 100%; object-fit: cover; }
+    .media .glyph { width: 100%; height: 100%; padding: 12%; }
+    .badge { position: absolute; left: .5rem; top: .5rem; padding: .15rem .6rem; border-radius: 999px; background: var(--surface); color: var(--accent); font-size: .75rem; font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+    .card-body { display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; flex: 1; padding: .75rem .85rem .9rem; }
+    .c-name { font-weight: 700; line-height: 1.25; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .price { font: 800 1.125rem/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; }
     .empty { display: none; padding: 3rem 0; text-align: center; color: var(--muted); }
     .empty.show { display: block; }
 
     /* ---------- Alt bilgi ---------- */
-    .footer { margin-top: 3rem; padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; display: grid; gap: 1rem; justify-items: start; }
+    .footer { margin-top: 3.5rem; padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); display: grid; gap: 1rem; justify-items: start; }
     .footer .brand { color: var(--ink); }
-    .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; transition: border-color .2s var(--ease); }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.2rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; transition: border-color .2s var(--ease); }
     .btn:hover { border-color: var(--accent); }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn-primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-fill-ink); }
 
     /* ---------- Diyaloglar ---------- */
-    dialog {
-      width: min(100% - 1.5rem, 460px); max-height: 92dvh; padding: 0; border: 0; border-radius: 22px;
-      background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow: auto;
-      margin: auto auto 0.75rem; opacity: 0; translate: 0 24px;
-      transition: opacity .25s var(--ease), translate .25s var(--ease), overlay .25s allow-discrete, display .25s allow-discrete;
-    }
+    dialog { width: min(100% - 1.5rem, 460px); max-height: 92dvh; padding: 0; border: 0; border-radius: 26px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow: auto; margin: auto auto .75rem; opacity: 0; translate: 0 24px; transition: opacity .25s var(--ease), translate .25s var(--ease), overlay .25s allow-discrete, display .25s allow-discrete; }
     dialog[open] { opacity: 1; translate: 0 0; }
     @starting-style { dialog[open] { opacity: 0; translate: 0 24px; } }
-    dialog::backdrop { background: rgba(20, 12, 8, .55); }
+    dialog::backdrop { background: rgba(4, 16, 18, .6); }
     @media (min-width: 640px) { dialog { margin: auto; } }
-    .close { position: absolute; top: .75rem; right: .75rem; z-index: 1; background: color-mix(in srgb, var(--surface) 88%, transparent); }
-    .detail img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface-2); }
+    .close { position: absolute; top: .75rem; right: .75rem; z-index: 1; background: var(--surface); border-color: var(--line); color: var(--ink); }
+    .close:hover { background: var(--surface-2); }
+    .detail .media { aspect-ratio: 4 / 3; }
+    .detail .media .glyph { padding: 8%; }
     .detail-body { padding: 1.25rem 1.25rem 1.5rem; display: grid; gap: .75rem; }
     .detail-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-    .detail h2 { font: 700 1.5rem/1.25 var(--font-display); text-wrap: balance; }
-    .detail .price { font-size: 1.375rem; }
+    .detail h2 { font: 800 1.5rem/1.2 var(--font-display); text-wrap: balance; }
+    .detail .price { font-size: 1.5rem; }
     .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .chips span { padding: .25rem .7rem; border-radius: 999px; border: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
+    .chips span { padding: .25rem .75rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .875rem; font-weight: 600; }
     .detail-note { font-size: .875rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .75rem; }
-    .sheet { padding: 1.5rem 1.25rem 1.5rem; display: grid; gap: 1rem; }
-    .sheet h2 { font: 700 1.375rem/1.25 var(--font-display); padding-right: 3rem; }
+    .sheet { padding: 1.5rem 1.25rem; display: grid; gap: 1rem; }
+    .sheet h2 { font: 800 1.375rem/1.25 var(--font-display); padding-right: 3rem; }
     .wifi { display: grid; gap: .25rem; padding: 1rem; border-radius: var(--radius); background: var(--surface-2); margin: 0; }
     .wifi dt { font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .5rem; }
     .wifi dt:first-child { margin-top: 0; }
@@ -182,52 +160,64 @@
     .seg span { display: grid; place-items: center; min-height: 44px; border-radius: 999px; font-weight: 600; color: var(--muted); cursor: pointer; }
     .seg input:checked + span { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
     .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
-
     .toast { position: fixed; left: 50%; bottom: 1.25rem; translate: -50% 200%; opacity: 0; z-index: 30; padding: .7rem 1.1rem; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; transition: translate .3s var(--ease), opacity .3s var(--ease); pointer-events: none; }
     .toast.show { translate: -50% 0; opacity: 1; }
 
     /* ---------- Geniş ekran ---------- */
-    @media (min-width: 760px) {
-      .hero { min-height: 320px; }
-      .hero-text { padding: 2rem; }
-      .items { grid-template-columns: 1fr 1fr; }
-      .item { grid-template-columns: 104px 1fr; }
-      .thumb { width: 104px; }
+    @media (min-width: 700px) {
+      .items { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .hero-in { min-height: 420px; }
+      .rings { right: 0; width: 560px; height: 560px; }
     }
-    @media (min-width: 1000px) { .tabs { justify-content: center; } }
-
+    @media (min-width: 1000px) {
+      .items { grid-template-columns: repeat(4, 1fr); }
+      .tabs { justify-content: center; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .card:hover { transform: none; }
     }
   </style>
 </head>
 <body>
+  <!-- Simge ve içecek çizimleri -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10.5 10.5 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+
+    <!-- Çizimler: sıvı rengi currentColor, çizgiler var(--ink) -->
+    <symbol id="g-can" viewBox="0 0 64 64"><path d="M22 12h20v42a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="currentColor"/><path d="M22 12h20v42a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4zM22 18h20M22 30h20M22 42h20" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+    <symbol id="g-bottle" viewBox="0 0 64 64"><path d="M28 6h8v8l4 6v34a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4V20l4-6z" fill="currentColor"/><path d="M28 6h8v8l4 6v34a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4V20l4-6zM24 30h16v14H24z" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+    <symbol id="g-glass" viewBox="0 0 64 64"><path d="M20 14h24l-3 40a3 3 0 0 1-3 3H26a3 3 0 0 1-3-3z" fill="var(--surface)"/><path d="M21.5 28h21l-2 26a3 3 0 0 1-3 3H26.5a3 3 0 0 1-3-3z" fill="currentColor"/><path d="M20 14h24l-3 40a3 3 0 0 1-3 3H26a3 3 0 0 1-3-3zM38 4l-4 26" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="27" y="34" width="8" height="8" rx="2" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".5"/></symbol>
+    <symbol id="g-cup" viewBox="0 0 64 64"><path d="M12 28h32v10a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z" fill="currentColor"/><path d="M12 28h32v10a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14zM44 31h3a6 6 0 0 1 0 12h-5M24 10c-3 4 3 6 0 10M33 8c-3 4 3 6 0 10M8 56h40" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="g-espresso" viewBox="0 0 64 64"><path d="M20 30h24v6a12 12 0 0 1-12 12 12 12 0 0 1-12-12z" fill="currentColor"/><path d="M20 30h24v6a12 12 0 0 1-12 12 12 12 0 0 1-12-12zM44 32h2a5 5 0 0 1 0 10h-3M12 52h40M28 14c-2 3 2 5 0 8M36 12c-2 3 2 5 0 8" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="g-tea" viewBox="0 0 64 64"><path d="M20 20h24c0 10-2 14-3 20-1 6-3 8-3 14H26c0-6-2-8-3-14-1-6-3-10-3-20z" fill="currentColor"/><path d="M20 20h24c0 10-2 14-3 20-1 6-3 8-3 14H26c0-6-2-8-3-14-1-6-3-10-3-20zM16 58h32M30 8c-2 3 2 5 0 8M36 6c-2 3 2 5 0 8" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="g-shake" viewBox="0 0 64 64"><path d="M18 26h28l-4 28a3 3 0 0 1-3 3H25a3 3 0 0 1-3-3z" fill="currentColor"/><path d="M18 26c0-8 6-10 8-8 2-4 8-4 10 0 3-2 10 0 10 8zM18 26h28l-4 28a3 3 0 0 1-3 3H25a3 3 0 0 1-3-3zM38 4l-5 14" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 34h25l-2.5 20a3 3 0 0 1-3 3H25a3 3 0 0 1-3-3z" fill="currentColor"/></symbol>
+    <symbol id="g-water" viewBox="0 0 64 64"><path d="M27 4h10v6l5 8v36a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V18l5-8z" fill="currentColor"/><path d="M27 4h10v6l5 8v36a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V18l5-8zM22 24h20M22 46h20" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/></symbol>
   </svg>
 
-  <div class="wrap">
-    <header class="topbar">
-      <div class="brand">Aura Coffee<small>Cafe &amp; Lounge</small></div>
-      <button type="button" class="icon-btn" id="openSheet" aria-label="Wi-Fi ve görünüm ayarları">
-        <svg class="icon"><use href="#i-wifi"/></svg>
-      </button>
-    </header>
-
-    <section class="hero" aria-labelledby="heroTitle">
-      <img src="images/hero-cafe.webp" alt="Bakır cezvede Türk kahvesi, latte ve taze meyve suları ile donatılmış masa" width="1200" height="800" fetchpriority="high">
-      <div class="hero-text">
-        <h1 id="heroTitle">Bugün ne içelim?</h1>
-        <p>Bakır cezvede kahve, ev yapımı limonata ve her sabah sıkılan meyveler.</p>
+  <header class="hero">
+    <img src="images/hero-cafe.webp" alt="" width="1200" height="800" fetchpriority="high">
+    <svg class="rings" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="40"/><circle cx="200" cy="200" r="80"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="198"/></svg>
+    <div class="wrap hero-in">
+      <div class="topbar">
+        <div class="brand"><span class="dot" aria-hidden="true"></span>Aura Coffee</div>
+        <button type="button" class="icon-btn" id="openSheet" aria-label="Wi-Fi ve görünüm ayarları"><svg class="icon"><use href="#i-wifi"/></svg></button>
       </div>
-    </section>
-    <p class="open-now"><span><svg class="icon"><use href="#i-clock"/></svg> Her gün 08:30 – 23:30</span><span><svg class="icon"><use href="#i-wifi"/></svg> Ücretsiz Wi-Fi</span></p>
-  </div>
+      <div>
+        <h1>Bugün ne <em>içelim?</em></h1>
+        <p class="lead">Bakır cezvede kahve, buz gibi limonata ve her sabah sıkılan meyveler. 53 çeşit seni bekliyor.</p>
+        <div class="facts">
+          <span><svg class="icon"><use href="#i-clock"/></svg> Her gün 08:30 – 23:30</span>
+          <span><svg class="icon"><use href="#i-wifi"/></svg> Ücretsiz Wi-Fi</span>
+        </div>
+      </div>
+    </div>
+  </header>
 
   <nav class="tabbar" aria-label="Menü kategorileri">
     <div class="wrap"><div class="tabs" id="tabs"></div></div>
@@ -237,14 +227,14 @@
     <div class="search">
       <svg class="icon"><use href="#i-search"/></svg>
       <label for="q" class="sr-only">İçecek ara</label>
-      <input id="q" type="search" placeholder="İçecek ara" autocomplete="off" enterkeyhint="search">
+      <input id="q" type="search" placeholder="İçecek ara: latte, kola, limonata..." autocomplete="off" enterkeyhint="search">
     </div>
     <p class="empty" id="empty" role="status">Aradığınız içecek bulunamadı. Başka bir kelime deneyin.</p>
     <div id="menu"><noscript><p>Menüyü görmek için lütfen JavaScript'i etkinleştirin.</p></noscript></div>
 
     <footer class="footer">
-      <div class="brand">Aura Coffee<small>Her gün 08:30 – 23:30</small></div>
-      <p>Siparişiniz için masanıza gelen garsona seçiminizi iletebilirsiniz.</p>
+      <div class="brand"><span class="dot" aria-hidden="true"></span>Aura Coffee &amp; Lounge</div>
+      <p>Her gün 08:30 – 23:30. Siparişiniz için masanıza gelen garsona seçiminizi iletebilirsiniz.</p>
       <button type="button" class="btn" id="openSheet2"><svg class="icon"><use href="#i-wifi"/></svg> Wi-Fi şifresi</button>
     </footer>
   </main>
@@ -252,7 +242,7 @@
   <!-- Ürün detayı -->
   <dialog id="detail" class="detail" aria-labelledby="dName">
     <button type="button" class="icon-btn close" data-close aria-label="Kapat"><svg class="icon"><use href="#i-close"/></svg></button>
-    <img id="dImg" src="" alt="" width="480" height="360">
+    <div class="media" id="dMedia"></div>
     <div class="detail-body">
       <div class="detail-top"><h2 id="dName"></h2><span class="price" id="dPrice"></span></div>
       <div class="chips" id="dChips"></div>
@@ -288,43 +278,86 @@
   /* ============================================================
      MENÜ VERİSİ — fiyat, ürün ya da kategori eklemek/değiştirmek
      için sadece bu bölümü düzenlemek yeterli.
+     Fotoğrafı olan ürün:   img: "dosya-adi"   (images/dosya-adi.webp)
+     Fotoğrafı olmayan:     glyph: "can|bottle|glass|cup|espresso|tea|shake|water", color: "#renk"
      ============================================================ */
   const CATEGORIES = [
-    { id: "sicak", title: "Sıcak İçecekler", sub: "Kahve, çay ve kış klasikleri" },
-    { id: "soguk", title: "Soğuk İçecekler", sub: "Buzlu kahve, limonata ve çaylar" },
-    { id: "meyve", title: "Meyve Suları & Smoothie", sub: "Günlük taze sıkım" }
+    { id: "sicak",  title: "Sıcak İçecekler",    short: "Sıcak",     sub: "Kahve, çikolata, sahlep" },
+    { id: "cay",    title: "Çaylar",             short: "Çaylar",    sub: "Demleme ve bitki çayları" },
+    { id: "skahve", title: "Soğuk Kahveler",     short: "Soğuk Kahve", sub: "Buzlu ve frappe" },
+    { id: "limon",  title: "Limonata & Ice Tea", short: "Limonata",  sub: "Ev yapımı serinletici" },
+    { id: "gazli",  title: "Gazlı & Hazır",      short: "Gazlı",     sub: "Kola, fanta, fuse tea ve daha fazlası" },
+    { id: "meyve",  title: "Meyve & Smoothie",   short: "Meyve",     sub: "Günlük taze sıkım" },
+    { id: "shake",  title: "Milkshake",          short: "Milkshake", sub: "Yoğun ve kremalı" }
   ];
 
   const ITEMS = [
-    // --- Sıcak ---
+    /* --- Sıcak --- */
     { cat: "sicak", name: "Geleneksel Türk Kahvesi", price: 65, tag: "Geleneksel", chips: ["Fincan", "Sade / Orta / Şekerli"], img: "turk-kahvesi", desc: "Bakır cezvede, közde pişen klasik Türk kahvesi. Tercihinize göre sade, orta ya da şekerli." },
     { cat: "sicak", name: "Damla Sakızlı Türk Kahvesi", price: 75, tag: "Aromalı", chips: ["Bakır cezve", "Aromalı"], img: "damla-sakizli-kahve", desc: "Damla sakızının hafif reçineli aromasıyla zenginleşen, bakır cezvede pişmiş Türk kahvesi." },
-    { cat: "sicak", name: "Rize Özel Harman Çay", price: 35, tag: "Taze dem", chips: ["İnce belli bardak"], img: "rize-cay", desc: "Rize'nin özel harman çayı, ince belli bardakta taze demlenmiş olarak servis edilir." },
+    { cat: "sicak", name: "Espresso", price: 60, tag: "Yoğun", chips: ["Single / Double"], glyph: "espresso", color: "#6B3A22", desc: "Taze çekilmiş çekirdeklerden, yoğun ve kadifemsi bir espresso. Tek ya da çift shot." },
+    { cat: "sicak", name: "Americano", price: 75, tag: "Sade", chips: ["250 ml"], glyph: "cup", color: "#7A4B2E", desc: "Espressonun sıcak suyla uzatılmış, hafif ve temiz içimli hâli." },
     { cat: "sicak", name: "Caffè Latte", price: 95, tag: "Favori", chips: ["250 ml", "Latte art"], img: "caffe-latte", desc: "Çift shot espresso ve ipek gibi buharlanmış süt. Yumuşak içimli, latte art ile servis." },
     { cat: "sicak", name: "Cappuccino", price: 95, tag: "Klasik", chips: ["200 ml", "Yoğun köpüklü"], img: "cappuccino", desc: "Eşit parça espresso, sıcak süt ve yoğun süt köpüğü. Klasik İtalyan dengesi." },
+    { cat: "sicak", name: "Flat White", price: 100, tag: "Yumuşak", chips: ["180 ml", "Çift shot"], glyph: "cup", color: "#B98A5E", desc: "Çift shot espresso ve ince, pürüzsüz süt köpüğü. Kahve aroması ön planda." },
+    { cat: "sicak", name: "Caffè Mocha", price: 110, tag: "Çikolatalı", chips: ["300 ml"], glyph: "cup", color: "#5A3326", desc: "Espresso, bitter çikolata ve buharlanmış sütün buluşması, üzerinde krema ile." },
     { cat: "sicak", name: "Caramel Macchiato", price: 110, tag: "Şefin seçimi", chips: ["300 ml", "Katmanlı"], img: "caramel-macchiato", desc: "Vanilyalı süt, espresso ve üzerinde karamel sosuyla katmanlı, tatlı bir içim." },
     { cat: "sicak", name: "Belçika Sıcak Çikolatası", price: 120, tag: "Tatlı kaçamak", chips: ["250 ml", "Gerçek çikolata"], img: "sicak-cikolata", desc: "Eritilmiş gerçek Belçika çikolatası ve sıcak sütle hazırlanan yoğun, kadifemsi çikolata." },
     { cat: "sicak", name: "Geleneksel Dağ Sahlebi", price: 110, tag: "Kış özel", chips: ["250 ml", "Hakiki sahlep"], img: "sahlep", desc: "Hakiki sahlep tozuyla pişirilen, üzerine tarçın serpilen kışın vazgeçilmez içeceği." },
 
-    // --- Soğuk ---
-    { cat: "soguk", name: "Ev Yapımı Naneli Limonata", price: 90, tag: "Ev yapımı", chips: ["380 ml", "El yapımı"], img: "naneli-limonata", desc: "Taze limon, nane yaprakları ve buzla her gün evde hazırlanan ferahlatıcı limonata." },
-    { cat: "soguk", name: "Çilekli Ev Yapımı Limonata", price: 105, tag: "Favori", chips: ["380 ml", "Meyveli"], img: "cilekli-limonata", desc: "Ezilmiş taze çilek ve limonun ekşi-tatlı dengesi. Buz gibi servis edilir." },
-    { cat: "soguk", name: "Iced Latte", price: 105, tag: "Soğuk kahve", chips: ["350 ml", "Buzlu"], img: "iced-latte", desc: "Çift shot espresso, soğuk süt ve bol buz. Sıcak günlerin yumuşak kahvesi." },
-    { cat: "soguk", name: "Cold Brew", price: 115, tag: "Artisan", chips: ["300 ml", "16 saat demleme", "Düşük asidite"], img: "cold-brew", desc: "16 saat soğuk suyla demlenen kahve. Pürüzsüz, düşük asiditeli ve yoğun aromalı." },
-    { cat: "soguk", name: "Iced Caramel Macchiato", price: 120, tag: "Popüler", chips: ["380 ml", "Katmanlı"], img: "iced-caramel-macchiato", desc: "Buz üzerinde süt, vanilya, espresso ve karamel katmanları." },
-    { cat: "soguk", name: "Berry Hibiscus Refresher", price: 110, tag: "Refresher", chips: ["400 ml", "Şekersiz"], img: "berry-hibiscus", desc: "Hibiskus çayı ve orman meyveleriyle hazırlanan, ferahlatıcı ve şekersiz serinletici." },
-    { cat: "soguk", name: "Şeftalili Soğuk Çay", price: 85, tag: "Soğuk çay", chips: ["380 ml", "Gerçek çay demi"], img: "seftali-icetea", desc: "Gerçek çay demi ve şeftali ile hazırlanan, buz gibi servis edilen ice tea." },
-    { cat: "soguk", name: "Doğal Maden Suyu", price: 45, tag: "Doğal kaynak", chips: ["200 ml", "Sade / Limonlu"], img: "maden-suyu", desc: "Mineral bakımından zengin doğal maden suyu. Sade ya da limonlu tercih edebilirsiniz." },
+    /* --- Çaylar --- */
+    { cat: "cay", name: "Rize Özel Harman Çay", price: 35, tag: "Taze dem", chips: ["İnce belli bardak"], img: "rize-cay", desc: "Rize'nin özel harman çayı, ince belli bardakta taze demlenmiş olarak servis edilir." },
+    { cat: "cay", name: "Ihlamur", price: 55, tag: "Bitki çayı", chips: ["Sıcak"], glyph: "tea", color: "#D9B64A", desc: "Hafif ve ferahlatıcı, kokusuyla rahatlatan klasik ıhlamur." },
+    { cat: "cay", name: "Adaçayı", price: 55, tag: "Bitki çayı", chips: ["Sıcak"], glyph: "tea", color: "#8DA45B", desc: "Taze demlenmiş adaçayı, isteğe bağlı limon ile." },
+    { cat: "cay", name: "Kış Çayı", price: 60, tag: "Mevsim", chips: ["Tarçın & karanfil"], glyph: "tea", color: "#B5532B", desc: "Tarçın, karanfil ve portakal kabuğuyla demlenen, içi ısıtan baharatlı çay." },
+    { cat: "cay", name: "Yeşil Çay", price: 55, tag: "Hafif", chips: ["Sıcak"], glyph: "tea", color: "#7FA36A", desc: "Hafif ve temiz içimli, taze demlenmiş yeşil çay." },
+    { cat: "cay", name: "Papatya Çayı", price: 55, tag: "Rahatlatıcı", chips: ["Sıcak"], glyph: "tea", color: "#E3C65B", desc: "Günün yorgunluğunu alan, yumuşak aromalı papatya çayı." },
 
-    // --- Meyve ---
+    /* --- Soğuk kahveler --- */
+    { cat: "skahve", name: "Iced Latte", price: 105, tag: "Soğuk kahve", chips: ["350 ml", "Buzlu"], img: "iced-latte", desc: "Çift shot espresso, soğuk süt ve bol buz. Sıcak günlerin yumuşak kahvesi." },
+    { cat: "skahve", name: "Cold Brew", price: 115, tag: "Artisan", chips: ["300 ml", "16 saat demleme", "Düşük asidite"], img: "cold-brew", desc: "16 saat soğuk suyla demlenen kahve. Pürüzsüz, düşük asiditeli ve yoğun aromalı." },
+    { cat: "skahve", name: "Iced Caramel Macchiato", price: 120, tag: "Popüler", chips: ["380 ml", "Katmanlı"], img: "iced-caramel-macchiato", desc: "Buz üzerinde süt, vanilya, espresso ve karamel katmanları." },
+    { cat: "skahve", name: "Iced Americano", price: 85, tag: "Sade", chips: ["350 ml", "Buzlu"], glyph: "glass", color: "#5D3A26", desc: "Espresso, soğuk su ve buz. Sade, ferah ve güçlü." },
+    { cat: "skahve", name: "Iced Mocha", price: 115, tag: "Çikolatalı", chips: ["380 ml"], glyph: "glass", color: "#6A3B2C", desc: "Espresso, çikolata sosu ve süt buzun üzerinde, üstünde krema ile." },
+    { cat: "skahve", name: "Caffè Frappe", price: 110, tag: "Köpüklü", chips: ["400 ml"], glyph: "glass", color: "#B58A62", desc: "Çalkalanmış, bol köpüklü buzlu kahve. İsteğe göre sade ya da şekerli." },
+
+    /* --- Limonata & Ice Tea --- */
+    { cat: "limon", name: "Ev Yapımı Naneli Limonata", price: 90, tag: "Ev yapımı", chips: ["380 ml", "El yapımı"], img: "naneli-limonata", desc: "Taze limon, nane yaprakları ve buzla her gün evde hazırlanan ferahlatıcı limonata." },
+    { cat: "limon", name: "Çilekli Ev Yapımı Limonata", price: 105, tag: "Favori", chips: ["380 ml", "Meyveli"], img: "cilekli-limonata", desc: "Ezilmiş taze çilek ve limonun ekşi-tatlı dengesi. Buz gibi servis edilir." },
+    { cat: "limon", name: "Mango Limonata", price: 110, tag: "Egzotik", chips: ["380 ml"], glyph: "glass", color: "#F2B134", desc: "Taze limon ve olgun mango püresiyle hazırlanan tropik limonata." },
+    { cat: "limon", name: "Berry Hibiscus Refresher", price: 110, tag: "Refresher", chips: ["400 ml", "Şekersiz"], img: "berry-hibiscus", desc: "Hibiskus çayı ve orman meyveleriyle hazırlanan, ferahlatıcı ve şekersiz serinletici." },
+    { cat: "limon", name: "Şeftalili Soğuk Çay", price: 85, tag: "Soğuk çay", chips: ["380 ml", "Gerçek çay demi"], img: "seftali-icetea", desc: "Gerçek çay demi ve şeftali ile hazırlanan, buz gibi servis edilen ice tea." },
+
+    /* --- Gazlı & hazır --- */
+    { cat: "gazli", name: "Coca-Cola", price: 55, tag: "Klasik", chips: ["330 ml kutu"], glyph: "can", color: "#C42A22", desc: "Buz gibi servis edilen klasik kola. İsteğe göre limon ve buzla." },
+    { cat: "gazli", name: "Coca-Cola Zero", price: 55, tag: "Şekersiz", chips: ["330 ml kutu"], glyph: "can", color: "#2B2B2E", desc: "Şeker içermeyen, aynı tat. Buz gibi servis edilir." },
+    { cat: "gazli", name: "Fanta", price: 55, tag: "Portakallı", chips: ["330 ml kutu"], glyph: "can", color: "#F28A1B", desc: "Portakal aromalı, ferah ve gazlı içecek." },
+    { cat: "gazli", name: "Sprite", price: 55, tag: "Limonlu", chips: ["330 ml kutu"], glyph: "can", color: "#2FA05A", desc: "Limon-misket aromalı, berrak ve ferahlatıcı gazlı içecek." },
+    { cat: "gazli", name: "Fuse Tea Limon", price: 55, tag: "Soğuk çay", chips: ["330 ml"], glyph: "bottle", color: "#E7C21F", desc: "Limon aromalı, buz gibi servis edilen hazır soğuk çay." },
+    { cat: "gazli", name: "Fuse Tea Şeftali", price: 55, tag: "Soğuk çay", chips: ["330 ml"], glyph: "bottle", color: "#F29B6B", desc: "Şeftali aromalı, ferah ve hafif tatlı hazır soğuk çay." },
+    { cat: "gazli", name: "Fuse Tea Mango & Ananas", price: 55, tag: "Soğuk çay", chips: ["330 ml"], glyph: "bottle", color: "#F0B323", desc: "Mango ve ananas aromalı, tropik hazır soğuk çay." },
+    { cat: "gazli", name: "Meyveli Soda", price: 50, tag: "Gazlı", chips: ["200 ml"], glyph: "bottle", color: "#4FB3A6", desc: "Hafif meyve aromalı, gazlı ve ferahlatıcı soda." },
+    { cat: "gazli", name: "Sade Soda", price: 40, tag: "Gazlı", chips: ["200 ml"], glyph: "bottle", color: "#9FC9D6", desc: "Sade, gazlı maden suyu. İsteğe göre limonla." },
+    { cat: "gazli", name: "Ayran", price: 40, tag: "Geleneksel", chips: ["250 ml"], glyph: "glass", color: "#EEE9DC", desc: "Köpüklü, soğuk ve tuzlu geleneksel ayran." },
+    { cat: "gazli", name: "Doğal Maden Suyu", price: 45, tag: "Doğal kaynak", chips: ["200 ml", "Sade / Limonlu"], img: "maden-suyu", desc: "Mineral bakımından zengin doğal maden suyu. Sade ya da limonlu tercih edebilirsiniz." },
+    { cat: "gazli", name: "Su", price: 20, tag: "Doğal", chips: ["500 ml"], glyph: "water", color: "#7CC4E8", desc: "Doğal kaynak suyu." },
+
+    /* --- Meyve & smoothie --- */
     { cat: "meyve", name: "Taze Sıkma Portakal Suyu", price: 110, tag: "Taze sıkım", chips: ["330 ml", "Şekersiz"], img: "portakal-suyu", desc: "Günlük sıkılan sulu Finike portakalları. Katkısız, şekersiz ve %100 doğal." },
     { cat: "meyve", name: "Taze Sıkma Nar Suyu", price: 140, tag: "Popüler", chips: ["330 ml", "Antioksidan"], img: "nar-suyu", desc: "Mevsiminde toplanmış narlardan elde edilen yoğun lezzetli, saf meyve suyu." },
+    { cat: "meyve", name: "Taze Sıkma Greyfurt Suyu", price: 120, tag: "Taze sıkım", chips: ["330 ml", "Şekersiz"], glyph: "glass", color: "#F26B6B", desc: "Taze sıkılan pembe greyfurt. Hafif acımsı, ferah ve vitamin dolu." },
     { cat: "meyve", name: "Yeşil Detoks", price: 135, tag: "Detoks", chips: ["350 ml", "Fit"], img: "yesil-detoks", desc: "Granny Smith elma, salatalık, ıspanak, nane, kereviz sapı ve taze limon suyu." },
     { cat: "meyve", name: "Atom Enerji Mix", price: 150, tag: "Enerji", chips: ["350 ml", "Zencefilli"], img: "atom-mix", desc: "Portakal suyu, taze havuç, Amasya elması, zencefil özütü ve organik çiçek balı." },
+    { cat: "meyve", name: "Zencefilli Havuç & Elma", price: 125, tag: "Taze", chips: ["330 ml", "A vitamini"], img: "havuc-elma", desc: "Taze havuç, Amasya elması ve hafif zencefil. Doğal tatlılıkta, canlandırıcı." },
     { cat: "meyve", name: "Çilek & Muz Smoothie", price: 145, tag: "Özel", chips: ["400 ml", "Chia tohumlu"], img: "cilek-muz-smoothie", desc: "Taze çilek, yerli muz, süzme yoğurt, chia tohumu ve hafif vanilya özütü." },
     { cat: "meyve", name: "Orman Meyveleri Smoothie", price: 150, tag: "Orman meyvesi", chips: ["400 ml", "Ekşi & tatlı"], img: "orman-meyveleri-smoothie", desc: "Yaban mersini, böğürtlen, ahududu ve çilekle hazırlanan süper gıda dolu smoothie." },
     { cat: "meyve", name: "Tropikal Rüya", price: 155, tag: "Egzotik", chips: ["400 ml", "Mango & ananas", "Vegan"], img: "tropikal-ruya", desc: "Mango ve ananasın egzotik buluşması. Süt ürünü içermez, vegan." },
-    { cat: "meyve", name: "Zencefilli Havuç & Elma", price: 125, tag: "Taze", chips: ["330 ml", "A vitamini"], img: "havuc-elma", desc: "Taze havuç, Amasya elması ve hafif zencefil. Doğal tatlılıkta, canlandırıcı." }
+
+    /* --- Milkshake --- */
+    { cat: "shake", name: "Çikolatalı Milkshake", price: 130, tag: "Klasik", chips: ["400 ml"], glyph: "shake", color: "#6B3F2A", desc: "Dondurma, süt ve çikolata sosuyla hazırlanan yoğun milkshake, üstünde krema." },
+    { cat: "shake", name: "Çilekli Milkshake", price: 130, tag: "Favori", chips: ["400 ml"], glyph: "shake", color: "#F07F9A", desc: "Gerçek çilek parçaları, dondurma ve sütle, üstünde krema ile." },
+    { cat: "shake", name: "Vanilyalı Milkshake", price: 125, tag: "Sade", chips: ["400 ml"], glyph: "shake", color: "#EDD9A8", desc: "Vanilya dondurması ve sütle hazırlanan, kremsi ve hafif milkshake." },
+    { cat: "shake", name: "Bisküvili Milkshake", price: 140, tag: "Özel", chips: ["400 ml", "Bisküvi parçalı"], glyph: "shake", color: "#8A8176", desc: "Kakaolu bisküvi parçaları, vanilya dondurması ve süt. Üstünde krema." }
   ];
 
   /* ============================================================
@@ -332,27 +365,33 @@
      ============================================================ */
   const $ = (s, r = document) => r.querySelector(s);
   const fmt = n => n + " ₺";
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const norm = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
 
   const menuEl = $("#menu"), tabsEl = $("#tabs"), emptyEl = $("#empty");
 
-  function itemHTML(it, i) {
-    return `<li><button type="button" class="item" data-i="${i}">
-      <img class="thumb" src="images/${it.img}.webp" alt="" width="104" height="104" loading="${i < 4 ? "eager" : "lazy"}" decoding="async">
-      <span class="item-body">
-        <span class="item-top"><span class="item-name">${it.name}</span><span class="leader" aria-hidden="true"></span><span class="price">${fmt(it.price)}</span></span>
-        <span class="item-desc">${it.desc}</span>
-        <span class="tag">${it.tag}</span>
-      </span></button></li>`;
+  /* Fotoğraf varsa fotoğraf, yoksa renkli çizim */
+  function media(it, eager) {
+    if (it.img) return `<img src="images/${it.img}.webp" alt="${esc(it.name)}" width="480" height="480" loading="${eager ? "eager" : "lazy"}" decoding="async">`;
+    return `<svg class="glyph" style="color:${it.color}" role="img" aria-label="${esc(it.name)}"><use href="#g-${it.glyph}"/></svg>`;
+  }
+
+  function cardHTML(it, i) {
+    return `<li><button type="button" class="card" data-i="${i}">
+      <span class="media">${media(it, i < 6)}<span class="badge">${esc(it.tag)}</span></span>
+      <span class="card-body"><span class="c-name">${esc(it.name)}</span><span class="price">${fmt(it.price)}</span></span>
+    </button></li>`;
   }
 
   function render() {
-    menuEl.innerHTML = CATEGORIES.map(c => `
-      <section class="section" id="${c.id}" aria-labelledby="h-${c.id}">
-        <div class="section-head"><h2 id="h-${c.id}">${c.title}</h2><p>${c.sub}</p></div>
-        <ul class="items">${ITEMS.map((it, i) => it.cat === c.id ? itemHTML(it, i) : "").join("")}</ul>
-      </section>`).join("");
-    tabsEl.innerHTML = CATEGORIES.map(c => `<button type="button" class="tab" data-target="${c.id}">${c.title.replace(" & Smoothie", "")}</button>`).join("");
+    menuEl.innerHTML = CATEGORIES.map(c => {
+      const count = ITEMS.filter(it => it.cat === c.id).length;
+      return `<section class="section" id="${c.id}" aria-labelledby="h-${c.id}">
+        <div class="section-head"><h2 id="h-${c.id}">${c.title}</h2><p>${count} çeşit</p></div>
+        <ul class="items">${ITEMS.map((it, i) => it.cat === c.id ? cardHTML(it, i) : "").join("")}</ul>
+      </section>`;
+    }).join("");
+    tabsEl.innerHTML = CATEGORIES.map(c => `<button type="button" class="tab" data-target="${c.id}">${c.short}</button>`).join("");
   }
   render();
 
@@ -364,8 +403,8 @@
   });
   const setActive = id => tabs.forEach(t => {
     const on = t.dataset.target === id;
-    if (on) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
-    if (on) t.scrollIntoView({ block: "nearest", inline: "center" });
+    if (on) { t.setAttribute("aria-current", "true"); t.scrollIntoView({ block: "nearest", inline: "center" }); }
+    else t.removeAttribute("aria-current");
   });
   let current = null;
   function spy() {
@@ -381,24 +420,25 @@
   $("#q").addEventListener("input", e => {
     const q = norm(e.target.value.trim());
     let shown = 0;
-    document.querySelectorAll(".item").forEach(btn => {
+    document.querySelectorAll(".card").forEach(btn => {
       const it = ITEMS[btn.dataset.i];
       const hit = !q || norm(it.name + " " + it.desc + " " + it.tag + " " + it.chips.join(" ")).includes(q);
       btn.parentElement.hidden = !hit; if (hit) shown++;
     });
     document.querySelectorAll(".section").forEach(s => { s.hidden = !s.querySelector("li:not([hidden])"); });
     emptyEl.classList.toggle("show", shown === 0);
+    spy();
   });
 
   /* Ürün detayı */
   const detail = $("#detail");
   menuEl.addEventListener("click", e => {
-    const btn = e.target.closest(".item"); if (!btn) return;
+    const btn = e.target.closest(".card"); if (!btn) return;
     const it = ITEMS[btn.dataset.i];
-    $("#dImg").src = `images/${it.img}.webp`; $("#dImg").alt = it.name;
+    $("#dMedia").innerHTML = media(it, true);
     $("#dName").textContent = it.name; $("#dPrice").textContent = fmt(it.price);
     $("#dDesc").textContent = it.desc;
-    $("#dChips").innerHTML = [it.tag, ...it.chips].map(c => `<span>${c}</span>`).join("");
+    $("#dChips").innerHTML = [it.tag, ...it.chips].map(c => `<span>${esc(c)}</span>`).join("");
     detail.showModal();
   });
 
